@@ -1,0 +1,44 @@
+---
+/**
+ * Aviso da taxa de serviço que a Cakto soma no checkout (offer.checkoutFee).
+ * Fica perto do preço e do botão principal. Some se checkoutFee for null.
+ */
+import { offer } from '../config/offer';
+import { brl } from '../lib/format';
+
+interface Props {
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { tone = 'light', class: className } = Astro.props;
+const fee = offer.checkoutFee;
+---
+
+{
+  fee != null && (
+    <p class:list={['fee-note', `fee-${tone}`, className]}>
+      No checkout, a Cakto acrescenta taxa de serviço de <span class="nowrap">{brl(fee)}</span>. Total do produto
+      principal: <strong class="nowrap">{brl(offer.price + fee)}</strong> no Pix ou cartão à vista.
+    </p>
+  )
+}
+
+<style>
+  .fee-note {
+    margin-top: 10px;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--ink-2);
+  }
+  .fee-note strong {
+    color: var(--ink);
+  }
+  .fee-dark {
+    color: rgb(255 247 234 / 0.82);
+  }
+  .fee-dark strong {
+    color: var(--cream-100);
+  }
+</style>

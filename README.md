@@ -107,18 +107,20 @@ Para uso local, copie `.env.example` para `.env`.
 
 ## Meta Pixel — `src/components/MetaPixel.astro`
 
-- Ao carregar: `PageView`. Em seguida, `ViewContent` com `content_name`, `value: 29.90` e `currency: "BRL"`.
+- Código base oficial da Meta no `<head>` de todas as rotas, com o ID escrito no código (sem variável de ambiente) e um único `fbq('init')`.
+- Ao carregar: `PageView`. Em seguida, `ViewContent` com `content_ids: ['mes-resolvido-v2']`, `content_name: 'Mes Resolvido'`, `content_type: 'product'`, `value: 29.90` e `currency: "BRL"`. Um de cada por visita.
+- Clique em botão de compra: `trackCustom('CliqueCheckout', { content_ids, value: 29.90, currency: 'BRL' })`.
 - No clique de qualquer botão de compra: evento personalizado `CliqueCheckout` (mesmos dados do ViewContent + `num_items: 1`).
 - **InitiateCheckout oficial: só a Cakto**, ao abrir o checkout. Assim cada clique conta uma vez.
 - **Purchase nunca é disparado na página.** Configure o pixel 1175075588266403 no produto, dentro da Cakto, para ela disparar o Purchase depois do pagamento.
 - **Aviso de cookies** (`cookieConsent` em `offer.ts`):
-  - `'opt-in'` (padrão): o script da Meta só carrega depois de "Aceitar". Os eventos esperam na fila; se a pessoa recusar, a fila é descartada. A escolha fica no navegador (`mr:cookies`) e pode ser mudada em "Preferências de cookies", no rodapé. No celular, o aviso só aparece depois que a pessoa rola para além do botão do hero, para não cobrir preço e botão.
+  - `'opt-in'` (padrão): o script da Meta carrega com a página, mas com `fbq('consent','revoke')` antes do `init` (API oficial de consentimento da Meta). Os eventos ficam retidos, sem envio e sem cookie, até "Aceitar", que chama `fbq('consent','grant')` e envia o PageView e o ViewContent retidos. Na visita seguinte, com a escolha salva, os eventos saem direto. A escolha fica no navegador (`mr:cookies`) e pode ser mudada em "Preferências de cookies", no rodapé. No celular, o aviso só aparece depois que a pessoa rola para além do botão do hero, para não cobrir preço e botão.
   - `'opt-out'`: o pixel carrega e a pessoa pode recusar. `'off'`: sem aviso.
   - Em `'opt-in'` o fallback `<noscript>` não entra, porque sem JavaScript não há como pedir consentimento. Ele volta em `'opt-out'` e `'off'`.
   - Com `'opt-in'`, a Meta recebe menos eventos (só de quem aceita). É o modo mais seguro; a decisão final é da revisão jurídica.
 - **Por que CliqueCheckout:** a Cakto já dispara InitiateCheckout ao abrir o checkout. Se a página também disparasse, cada clique contaria 2 vezes. Para usar o clique como conversão no Gerenciador, crie uma conversão personalizada a partir do evento `CliqueCheckout`.
 - **Pix pago depois:** só chega à Meta se o token da API de Conversões estiver colado na configuração do pixel na Cakto. Deixe desligado o "Purchase ao gerar Pix".
-- O script da Meta carrega depois da página, para não pesar na primeira dobra.
+- O `fbevents.js` é `async`: não bloqueia a página.
 - **Em `localhost` o pixel não envia nada:** os eventos ficam em `window.__pixelLog`, para teste. Para enviar de verdade em localhost, abra com `?pixel=on`. Isso suja os dados do pixel; use só se precisar.
 
 ## Imagens — pacote `imagens-pagina/`
@@ -269,7 +271,8 @@ O `.gitignore` já deixa de fora `node_modules/`, `dist/`, `.astro/`, `.vercel/`
   - 1 InitiateCheckout vindo da Cakto ao abrir o checkout (depois da ativação);
   - nenhum InitiateCheckout disparado pela página.
 - [ ] **Aviso de cookies:** Aceitar e Recusar funcionam; "Preferências de cookies" no rodapé reabre; o aviso não cobre o botão do hero no celular.
-- [ ] **Total com o complemento:** a página mostra R$ 42,80 (R$ 29,90 + R$ 12,90). No checkout ativo, o complemento vem desmarcado e o total com ele é R$ 42,80.
+- [ ] **Taxa da Cakto:** perto do preço do hero e da oferta aparece "taxa de serviço de R$ 0,99 · total R$ 30,89". Confira no checkout ativo; se a taxa mudar, ajuste `checkoutFee` em `offer.ts`.
+- [ ] **Complemento:** a página diz que custa R$ 12,90 e só entra se a pessoa marcar no checkout. Ela não promete total com o complemento.
 - [ ] **Vídeo do topo:**
   - preço e botão aparecem antes do vídeo (celular) ou ao lado dele (computador);
   - nada toca sozinho; ao tocar em "Assistir", toca com som e mostra os controles;

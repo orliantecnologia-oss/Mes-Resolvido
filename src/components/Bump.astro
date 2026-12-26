@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import bumpImg from '../assets/images/04-mockup-principal-mais-bump.webp';
 import { offer } from '../config/offer';
-import { brl, nbsp } from '../lib/format';
+import { nbsp } from '../lib/format';
 import Icon from './Icon.astro';
 ---
 
@@ -41,8 +41,8 @@ import Icon from './Icon.astro';
           <li>
             <Icon name="check" size={18} strokeWidth={2.4} />
             <span>
-              Vendido à parte: com ele, o pedido fica em <strong class="nowrap">{brl(offer.price + offer.bumpPrice)}</strong>
-              ({nbsp(offer.priceLabel)} + <span class="nowrap">{nbsp(offer.bumpPriceLabel)}</span>)
+              Vendido à parte, por <strong class="nowrap">{nbsp(offer.bumpPriceLabel)}</strong>: só entra no pedido se
+              você marcar no checkout, e o total final aparece lá antes de pagar
             </span>
           </li>
           <li>

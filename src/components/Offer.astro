@@ -3,8 +3,9 @@ import { Picture } from 'astro:assets';
 import cover from '../assets/images/03-mockup-principal-capa.webp';
 import membersBanner from '../assets/images/12-open-graph.webp';
 import { offer } from '../config/offer';
-import { brl, keepShort, nbsp, perUnit, splitPrice } from '../lib/format';
+import { keepShort, nbsp, perUnit, splitPrice } from '../lib/format';
 import CtaButton from './CtaButton.astro';
+import FeeNote from './FeeNote.astro';
 import Icon from './Icon.astro';
 import type { IconName } from './Icon.astro';
 
@@ -16,7 +17,7 @@ const included = [
   'Listas de compras por setor do mercado',
   'Quantidades para casa de 2 e casa de 4',
   'Roteiro do preparo principal de cada semana',
-  'Plano B de 30 minutos',
+  'Plano B com pratos rápidos para a semana apertada',
   'Mapa de conservação e etiquetas para imprimir',
   'Trocas de ingredientes',
   'Planilha de compras e orçamento',
@@ -27,7 +28,7 @@ const modules: { icon: IconName; label: string }[] = [
   { icon: 'calendar', label: 'Semana 2' },
   { icon: 'calendar', label: 'Semana 3' },
   { icon: 'calendar', label: 'Semana 4' },
-  { icon: 'bolt', label: 'Plano B de 30 minutos' },
+  { icon: 'bolt', label: 'Plano B' },
   { icon: 'snow', label: 'Conservação e etiquetas' },
   { icon: 'swap', label: 'Trocas de ingredientes' },
   { icon: 'sheet', label: 'Planilha de compras' },
@@ -111,13 +112,14 @@ const modules: { icon: IconName; label: string }[] = [
               <Icon name="tag" size={18} />
               <span>
                 <strong>Complemento opcional, vendido à parte:</strong> {offer.bumpName} por
-                <span class="nowrap">{nbsp(offer.bumpPriceLabel)}</span>. Com ele, o total do pedido é
-                <strong class="nowrap">{brl(offer.price + offer.bumpPrice)}</strong>.
+                <span class="nowrap">{nbsp(offer.bumpPriceLabel)}</span>. Só entra no pedido se você marcar no
+                checkout, e o total final aparece lá antes de pagar.
               </span>
             </li>
           </ul>
 
           <CtaButton block location="oferta" class="oc-cta" />
+          <FeeNote />
 
           <ul class="oc-trust" role="list">
             <li><Icon name="pix" size={18} /> Pix</li>

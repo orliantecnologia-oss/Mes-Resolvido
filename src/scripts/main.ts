@@ -11,7 +11,7 @@ import { buildCheckoutUrl, getAttributionParams } from '../lib/checkout';
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
-    __pixelContent?: Record<string, unknown>;
+    __pixelClick?: Record<string, unknown>;
     __uiReady?: boolean;
   }
 }
@@ -44,7 +44,7 @@ function applyCheckoutParams(): void {
  */
 function trackCheckoutClick(): void {
   try {
-    window.fbq?.('trackCustom', 'CliqueCheckout', { ...(window.__pixelContent || {}), num_items: 1 });
+    window.fbq?.('trackCustom', 'CliqueCheckout', window.__pixelClick || {});
   } catch {
     /* o pixel nunca pode travar a compra */
   }

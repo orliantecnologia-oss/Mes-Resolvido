@@ -27,7 +27,7 @@ const toc = [
 >
   <ul slot="summary">
     <li>Esta página não tem formulário: aqui você não digita nome, e-mail nem telefone.</li>
-    <li>O Pixel da Meta mede visitas e anúncios, e só é carregado se você aceitar o aviso de cookies. Recusar não impede a compra.</li>
+    <li>O Pixel da Meta mede visitas e anúncios, e só envia dados se você aceitar o aviso de cookies. Recusar não impede a compra.</li>
     <li>Os dados da compra são coletados pela Cakto, na página de pagamento. Não temos acesso ao número do cartão.</li>
     <li>Não vendemos dados pessoais. Para exercer seus direitos, escreva para {offer.privacyEmail}.</li>
   </ul>
@@ -144,8 +144,9 @@ const toc = [
     <h2 id="cookies">5. Cookies e como controlar</h2>
     <p>
       Esta página não usa cookies próprios. Ela guarda no seu navegador apenas a sua escolha no aviso de cookies
-      (<code>mr:cookies</code>, sem prazo, até você apagar os dados do site). Se você aceitar o aviso, o Pixel da Meta
-      pode gravar estes cookies:
+      (<code>mr:cookies</code>, sem prazo, até você apagar os dados do site). O código do Pixel da Meta é baixado com a
+      página, mas fica em modo “consentimento revogado” (sem enviar eventos e sem gravar cookies) até você aceitar
+      o aviso. Se você aceitar, o Pixel da Meta pode gravar estes cookies:
     </p>
     <table class="lg-table">
       <thead>
@@ -173,7 +174,7 @@ const toc = [
       Cakto.
     </p>
     <p>
-      <strong>Como controlar:</strong> o Pixel da Meta só é carregado se você aceitar o aviso de cookies. Você pode
+      <strong>Como controlar:</strong> o Pixel da Meta só envia eventos se você aceitar o aviso de cookies. Você pode
       mudar a escolha a qualquer momento em “Preferências de cookies”, no rodapé. Também pode bloquear ou apagar
       cookies nas configurações do navegador, usar uma
       janela anônima ou ajustar suas preferências de anúncios na sua conta da Meta. Bloquear os cookies da Meta não

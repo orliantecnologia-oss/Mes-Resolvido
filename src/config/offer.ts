@@ -42,6 +42,15 @@ export const offer = {
   /** A garantia conta da data da compra. Confira se a Cakto está com o mesmo prazo (produto e adicional). */
   guaranteeStartsFrom: 'a partir da data da compra',
   metaPixelId: '1175075588266403',
+  /** content_ids e content_name enviados no ViewContent e no CliqueCheckout. */
+  pixelContentId: 'mes-resolvido-v2',
+  pixelContentName: 'Mes Resolvido',
+
+  /**
+   * Taxa de serviço que a Cakto soma no checkout (informada na auditoria do checkout de 26/12/2026:
+   * R$ 29,90 + R$ 0,99 = R$ 30,89). Se a Cakto mudar a taxa, mude aqui. null tira o aviso.
+   */
+  checkoutFee: 0.99 as number | null,
 
   // --- Identidade do vendedor (rodapé e páginas legais) -----------------------
   // TODO(Rodrigo): dados reais de quem vende (pessoa física ou empresa). Não invente:

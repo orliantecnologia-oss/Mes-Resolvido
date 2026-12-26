@@ -5,6 +5,7 @@ import cover from '../assets/images/03-mockup-principal-capa.webp';
 import { offer } from '../config/offer';
 import { keepShort, splitPrice } from '../lib/format';
 import CtaButton from './CtaButton.astro';
+import FeeNote from './FeeNote.astro';
 import Icon from './Icon.astro';
 import VslVideo from './VslVideo.astro';
 
@@ -31,7 +32,7 @@ const price = splitPrice(offer.priceLabel);
       <ul class="hero-points" role="list">
         <li><Icon name="calendar" size={20} /> 4 semanas planejadas</li>
         <li><Icon name="list" size={20} /> Lista por setor do mercado</li>
-        <li><Icon name="bolt" size={20} /> Plano B de 30 minutos</li>
+        <li><Icon name="bolt" size={20} /> Plano B para a semana apertada</li>
       </ul>
 
       <div class="hero-buy">
@@ -46,6 +47,7 @@ const price = splitPrice(offer.priceLabel);
           </p>
         </div>
         <CtaButton id="hero-cta" location="hero" block />
+        <FeeNote />
         <p class="microcopy">
           <Icon name="shield" size={17} />
           <span>Acesso completo e imediato pela Cakto após a confirmação&nbsp;·{" "}<span class="nowrap">Garantia de {offer.guaranteeDays} dias da compra</span></span>

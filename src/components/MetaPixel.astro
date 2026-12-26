@@ -1,22 +1,26 @@
 ---
 /**
- * Meta Pixel.
+ * Meta Pixel — código base oficial da Meta, uma vez só, no <head> de todas as rotas.
  *
- * - PageView ao carregar; ViewContent na página de vendas (viewContent=true).
- * - Botões de compra: evento personalizado CliqueCheckout (src/scripts/main.ts).
- * - InitiateCheckout e Purchase são disparados só pela Cakto, no checkout.
- * - Purchase NUNCA é disparado aqui: é responsabilidade do checkout da Cakto.
+ * Eventos desta página (um de cada por visita; rolar, abrir abas ou trocar de seção não repete):
+ * - PageView ao carregar;
+ * - ViewContent na página de vendas (viewContent=true);
+ * - CliqueCheckout (personalizado) a cada clique num botão de compra (src/scripts/main.ts).
+ * InitiateCheckout e Purchase NUNCA saem daqui: são da Cakto, no checkout.
  *
- * Desempenho: a fila de eventos (fbq) existe desde o início, mas o arquivo
- * fbevents.js só é baixado depois do carregamento da página ou na primeira
- * interação. Nenhum evento se perde: eles esperam na fila.
+ * O ID está escrito no código (offer.metaPixelId), sem variável de ambiente.
+ * Eventos automáticos da Meta desligados (autoConfig false): nada de evento "detectado".
  *
- * Consentimento (offer.cookieConsent): em 'opt-in' o fbevents.js só é baixado depois de
- * "Aceitar" no aviso de cookies; até lá os eventos esperam na fila e, se a pessoa recusar,
- * a fila é descartada. A escolha fica em localStorage ('mr:cookies' = granted | denied).
+ * Consentimento (offer.cookieConsent), pela API oficial da Meta:
+ * - 'opt-in': fbq('consent','revoke') antes do init. O código carrega e os eventos ficam
+ *   retidos, sem envio e sem cookie da Meta, até "Aceitar" → fbq('consent','grant') envia.
+ *   Quem já aceitou antes (localStorage 'mr:cookies' = granted) envia direto, sem aviso.
+ * - 'opt-out': envia direto; "Recusar" chama revoke dali em diante.
+ * - 'off': envia direto, sem aviso.
  *
- * Modo teste: em localhost os eventos NÃO vão para a Meta; aparecem no console
- * e em window.__pixelLog. Para enviar de verdade em localhost, abra com ?pixel=on.
+ * Modo teste: em localhost nada vai para a Meta; os eventos aparecem no console e em
+ * window.__pixelLog. Para carregar o pixel de verdade em localhost, abra com ?pixel=on.
+ * Não há test_event_code no código.
  */
 import { offer } from '../config/offer';
 
@@ -27,39 +31,44 @@ interface Props {
 const { viewContent = false } = Astro.props;
 const pixelId = offer.metaPixelId;
 const consentMode = offer.cookieConsent;
+const contentIds = [offer.pixelContentId];
 const content = {
-  content_name: offer.productName,
+  content_ids: contentIds,
+  content_name: offer.pixelContentName,
   content_type: 'product',
-  content_ids: ['mes-resolvido'],
   value: offer.price,
   currency: offer.currency,
 };
+const click = { content_ids: contentIds, value: offer.price, currency: offer.currency };
 ---
 
-<script is:inline define:vars={{ pixelId, content, viewContent, consentMode }}>
-  (function (/** @type {any} */ w, d) {
-    if (w.fbq) return;
+<script is:inline define:vars={{ pixelId, content, click, viewContent, consentMode }}>
+  (function (w, d) {
+    if (w.fbq) return; // nunca inicializa duas vezes
     var host = location.hostname;
-    var isLocal =
-      host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '0.0.0.0' || /\.localhost$/.test(host);
+    var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || /\.localhost$/.test(host);
     var dry = isLocal && !/[?&]pixel=on(&|$)/.test(location.search);
     var log = (w.__pixelLog = []);
-    w.__pixelContent = content;
-    var n = (w.fbq = function () {
-      var args = Array.prototype.slice.call(arguments);
-      log.push(args);
-      if (dry) {
+    w.__pixelClick = click;
+
+    if (dry) {
+      w.fbq = function () {
+        var args = Array.prototype.slice.call(arguments);
+        log.push(args);
         if (w.console) console.info('[Meta Pixel · modo teste, nada enviado]', args);
-        return;
-      }
-      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    });
-    if (!w._fbq) w._fbq = n;
-    n.push = n;
-    n.loaded = true;
-    n.version = '2.0';
-    n.queue = [];
-    n.dryRun = dry;
+      };
+    } else {
+      /* Código base oficial do Meta Pixel */
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(w, d,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      /* Fim do código base (sem embrulhar o fbq: o fbevents.js precisa do objeto original) */
+    }
 
     var KEY = 'mr:cookies';
     var choice = null;
@@ -69,32 +78,22 @@ const content = {
       if (consentMode === 'opt-out') return choice !== 'denied';
       return choice === 'granted';
     }
+    var granted = allowed();
+
     /** Chamado pelo aviso de cookies (CookieBanner.astro). */
-    w.__setCookieConsent = function (granted) {
-      choice = granted ? 'granted' : 'denied';
+    w.__setCookieConsent = function (yes) {
+      choice = yes ? 'granted' : 'denied';
       try { localStorage.setItem(KEY, choice); } catch (e) {}
-      if (granted) load();
-      else if (!requested) n.queue.length = 0;
-      else if (w.console) console.info('[Meta Pixel] recusado: recarregue a página para parar de vez.');
+      if (consentMode === 'off' || yes === granted) return;
+      granted = yes;
+      w.fbq('consent', yes ? 'grant' : 'revoke');
     };
     w.__cookieChoice = function () { return choice; };
 
-    var requested = false;
-    function load() {
-      if (requested || dry || !allowed()) return;
-      requested = true;
-      var s = d.createElement('script');
-      s.async = true;
-      s.src = 'https://connect.facebook.net/en_US/fbevents.js';
-      d.head.appendChild(s);
-    }
-    if (d.readyState === 'complete') setTimeout(load, 0);
-    else w.addEventListener('load', function () { setTimeout(load, 0); }, { once: true });
-    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (type) {
-      w.addEventListener(type, load, { once: true, passive: true });
-    });
-    setTimeout(load, 4000);
-
+    if (!granted) w.fbq('consent', 'revoke');
+    // Desliga os eventos automáticos da Meta (cliques em botão, microdados): eles podem
+    // virar InitiateCheckout "detectado" na landing. Só saem os 3 eventos acima.
+    w.fbq('set', 'autoConfig', false, pixelId);
     w.fbq('init', pixelId);
     w.fbq('track', 'PageView');
     if (viewContent) w.fbq('track', 'ViewContent', content);
