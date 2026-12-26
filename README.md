@@ -206,13 +206,13 @@ Enquanto `isExample: true`, a página mostra uma faixa "EXEMPLO". Troque pelo co
 
 ## Subir no GitHub
 
-Repositório: `https://github.com/orliantecnologia-oss/M-s-Resolvido`
+Repositório: `https://github.com/orliantecnologia-oss/Mes-Resolvido`
 
 ```bash
 git init -b main
 git add .
 git commit -m "Página de vendas do Mês Resolvido"
-git remote add origin https://github.com/orliantecnologia-oss/M-s-Resolvido.git
+git remote add origin https://github.com/orliantecnologia-oss/Mes-Resolvido.git
 git push -u origin main
 ```
 
