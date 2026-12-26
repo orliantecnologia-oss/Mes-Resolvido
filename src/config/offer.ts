@@ -59,7 +59,7 @@ export const offer = {
   sellerDocumentLabel: 'CPF' as 'CPF' | 'CNPJ',
   sellerDocument: '129.683.557-08',
   /** Endereço físico completo (Decreto 7.962/2013): rua, número, bairro, cidade, UF e CEP. */
-  sellerAddress: 'Rua Amado Cerqueira Bastos',
+  sellerAddress: 'Rua Amado Cerqueira Bastos, 35, Centro, Itaperuna/RJ, CEP 28300-000',
 
   // --- LGPD ----------------------------------------------------------------------
   /**

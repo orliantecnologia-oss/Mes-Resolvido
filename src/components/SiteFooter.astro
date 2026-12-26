@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
       <p>
         Vendido por <Pending value={offer.sellerLegalName} label="nome legal do vendedor" />
         <span class="ft-sep" aria-hidden="true">·</span>
-        {offer.sellerDocumentLabel} <Pending value={offer.sellerDocument} label="documento" />
+        <span class="nowrap">{offer.sellerDocumentLabel}&nbsp;<Pending value={offer.sellerDocument} label="documento" /></span>
         <span class="ft-sep" aria-hidden="true">·</span>
         <Pending value={offer.sellerAddress} label="endereço" />
       </p>
