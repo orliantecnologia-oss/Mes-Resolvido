@@ -35,6 +35,7 @@ npm run imagens -- "C:\caminho\imagens-pagina"   # recria as imagens a partir do
 ├── vercel.json             # URLs limpas, cache e cabeçalhos de segurança
 ├── .env.example            # modelo da variável SITE_URL
 ├── public/                 # favicon.ico, icon-512.png, apple-touch-icon.png, fontes
+│   └── video/              # vídeo do topo (MP4 720×1280), capas WebP e legendas.vtt
 ├── scripts/
 │   ├── check-publish.mjs   # lista pendências (PREENCHER, Semana 1 de exemplo, domínio)
 │   └── preparar-imagens.mjs# recorta/copia as imagens do pacote
@@ -43,7 +44,7 @@ npm run imagens -- "C:\caminho\imagens-pagina"   # recria as imagens a partir do
     │   ├── offer.ts        # ← CONFIGURAÇÃO CENTRAL (preço, checkout, pixel, vendedor...)
     │   └── semana1.ts      # conteúdo da prévia da Semana 1
     ├── assets/images/      # imagens da página (otimizadas no build)
-    ├── components/         # uma seção por arquivo (Hero, Pain, HowItWorks, WeekPreview...)
+    ├── components/         # uma seção por arquivo (Hero, VslVideo, Pain, HowItWorks...)
     ├── layouts/            # BaseLayout (SEO, pixel) e LegalLayout (páginas legais)
     ├── lib/                # checkout.ts (UTMs), format.ts, pending.ts
     ├── pages/              # index, termos, privacidade, reembolso, 404, robots, sitemap
@@ -53,7 +54,7 @@ npm run imagens -- "C:\caminho\imagens-pagina"   # recria as imagens a partir do
 
 Ordem da página:
 1. barra superior;
-2. hero;
+2. hero, com o vídeo vertical ao lado do texto (no celular, logo abaixo do botão);
 3. números;
 4. dor;
 5. como funciona, com o Plano B;
@@ -150,6 +151,51 @@ Se o design mudar a composição de uma peça recortada, ajuste as coordenadas n
 
 As fotos são ilustrativas: a página mostra a etiqueta "Imagem ilustrativa" em cada uma. Não são teste real nem foto de cliente.
 
+## Vídeo do topo — `src/components/VslVideo.astro`
+
+O hero é híbrido: título, subtítulo, preço e botão ficam no texto, visíveis antes do vídeo (celular) ou ao lado dele (computador). Nada da página depende do vídeo: a rolagem é livre e a oferta nunca fica escondida atrás de tempo de vídeo.
+
+**Arquivos em `public/video/`** (endereços configurados em `offer.video`):
+
+| Arquivo | Uso |
+| --- | --- |
+| `mes-resolvido-vsl-vertical-web-720x1280.mp4` | Vídeo da página. H.264 High 3.1, 30 fps, ~820 kbps, 5,7 MB, 56 s, com os metadados no início (toca enquanto baixa). |
+| `capa-poster-480x854.webp` / `capa-poster-720x1280.webp` | Capa. Quadro de 0,8 s ("18h. E o jantar?"). O navegador escolhe pela tela. |
+| `legendas.vtt` | Legendas opcionais (desligadas por padrão), para leitor de tela e para quem quiser ativar. As legendas grandes já estão gravadas na imagem. |
+
+A versão 1080×1920 é o arquivo mestre para anúncios e **não vai para o site**. Guarde-a fora do repositório.
+
+**Como carrega e toca**
+- Na abertura, baixa só a capa (53 KB no celular).
+- Quando o bloco chega perto da tela, baixa só os metadados do MP4.
+- O vídeo toca quando a pessoa toca em "Assistir ao vídeo", já com som. Não há autoplay.
+- Espaço reservado em 9:16: nada pula quando o vídeo carrega.
+- Pausa sozinho ao sair totalmente da tela e não volta a tocar sozinho.
+- Se o navegador bloquear a reprodução, a capa e o botão voltam ("Toque para assistir"). Se o arquivo falhar, aparece um link para abrir o vídeo.
+- Sem JavaScript, um `<video controls>` comum assume.
+- Com o vídeo na tela, a barra de compra fixa do celular fica escondida e não cobre as legendas. Abaixo do vídeo há um botão de compra (só no celular e no tablet; no computador o botão do hero já está ao lado).
+- Para tirar o vídeo e voltar à foto do hero: `video.enabled: false`.
+
+**Trocar o vídeo**
+1. Substitua os arquivos em `public/video/` (ou mude os nomes em `offer.video`).
+2. Gere a capa de novo, de um quadro com título legível:
+   ```bash
+   ffmpeg -ss 0.8 -i video.mp4 -frames:v 1 -c:v libwebp -quality 78 capa-poster-720x1280.webp
+   ffmpeg -ss 0.8 -i video.mp4 -frames:v 1 -vf scale=480:854 -c:v libwebp -quality 76 capa-poster-480x854.webp
+   ```
+3. Atualize `durationLabel` e, se a narração mudar, os tempos e textos de `legendas.vtt`. Se houver um `.srt`, converta com `ffmpeg -i legendas.srt legendas.vtt`.
+
+**Compressão futura** (a partir do mestre 1080×1920; alvo: até ~6 MB por minuto)
+```bash
+# Versão web H.264 (funciona em todo lugar). Ajuste -crf: 26 = menor, 22 = mais nítido.
+ffmpeg -i mestre-1080x1920.mp4 -vf "scale=720:1280:flags=lanczos,format=yuv420p" \
+  -c:v libx264 -profile:v high -level 3.1 -preset slow -crf 24 -maxrate 1200k -bufsize 2400k \
+  -r 30 -g 60 -c:a aac -b:a 96k -ac 1 -movflags +faststart mes-resolvido-vsl-vertical-web-720x1280.mp4
+```
+- `-movflags +faststart` é obrigatório: sem ele o vídeo só começa depois de baixar inteiro.
+- Legendas queimadas pedem nitidez: confira texto pequeno depois de comprimir.
+- Uma versão AV1 ou HEVC pode cortar 30–50% do peso, mas exige um segundo `<source>` e teste no Safari. Por enquanto, o H.264 único é o mais seguro.
+
 ## Semana 1 — `src/config/semana1.ts`
 
 A prévia da Semana 1 tem quatro abas: cardápio, lista, roteiro e etiquetas.
@@ -204,7 +250,7 @@ O `.gitignore` já deixa de fora `node_modules/`, `dist/`, `.astro/`, `.vercel/`
 ## Checklist de teste
 
 - [ ] **Celular e computador** em 360, 390, 768 e 1440 px: sem rolagem lateral, texto legível e botões com pelo menos 48 px de altura.
-- [ ] **Botões de compra:** os 5 (cabeçalho, hero, oferta, final e barra fixa) levam ao mesmo checkout.
+- [ ] **Botões de compra:** os 6 (cabeçalho, hero, abaixo do vídeo, oferta, final e barra fixa) levam ao mesmo checkout.
 - [ ] **UTMs e `fbclid`:** abra a página com `?utm_source=teste&utm_medium=cpc&utm_campaign=c&utm_content=v&utm_term=t&fbclid=abc`.
   - O link dos botões deve ter todos esses parâmetros.
   - Se o link do checkout já tiver um parâmetro, ele não pode aparecer duplicado.
@@ -212,6 +258,15 @@ O `.gitignore` já deixa de fora `node_modules/`, `dist/`, `.astro/`, `.vercel/`
   - PageView e ViewContent (29.90, BRL) ao carregar;
   - InitiateCheckout no clique;
   - nenhum Purchase na página.
+- [ ] **Vídeo do topo:**
+  - preço e botão aparecem antes do vídeo (celular) ou ao lado dele (computador);
+  - nada toca sozinho; ao tocar em "Assistir", toca com som e mostra os controles;
+  - pausar, retomar, avançar e tela cheia funcionam;
+  - ao rolar para longe, o vídeo pausa;
+  - a barra fixa não cobre o vídeo nem as legendas;
+  - nenhum salto de layout quando o vídeo carrega.
+- [ ] **Vídeo no Safari do iPhone e no Chrome do Android** (aparelhos reais): toca dentro da página (sem abrir em tela cheia sozinho), com som, e a tela cheia funciona.
+- [ ] **Vídeo em rede lenta** (DevTools → Network → Slow 4G): a capa aparece primeiro, o texto e o botão não esperam o vídeo, e o play começa sem baixar o arquivo inteiro.
 - [ ] **Rotas legais:** `/termos`, `/privacidade` e `/reembolso` abrem; uma URL inexistente mostra a 404.
 - [ ] **Preço:** R$ 29,90 em todos os lugares e o adicional a R$ 12,90. Sem preço riscado nem âncora.
 - [ ] **Garantia:** 21 dias contados da compra, igual na página, nas políticas e na Cakto.

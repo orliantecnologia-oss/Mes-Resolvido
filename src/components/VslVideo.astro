@@ -1,0 +1,230 @@
+---
+/**
+ * Vídeo vertical (VSL) do topo.
+ * - Nunca toca sozinho e nunca esconde a oferta: preço e botão ficam no texto do hero.
+ * - Carrega primeiro só a capa (WebP). O MP4 entra quando o bloco chega perto da tela
+ *   (preload="metadata") e toca quando a pessoa toca em "Assistir" (já com som).
+ * - Espaço reservado em 9:16: nada pula quando o vídeo carrega.
+ * - Se o navegador bloquear a reprodução, a capa e o botão voltam (ver main.ts, seção 5).
+ */
+import { offer } from '../config/offer';
+import CtaButton from './CtaButton.astro';
+import Icon from './Icon.astro';
+
+const v = offer.video;
+const title = `Vídeo de apresentação do ${offer.productName}`;
+---
+
+<div class="vsl" data-sticky-hide>
+  <div class="vsl-frame" style={`aspect-ratio:${v.width}/${v.height}`} data-vsl>
+    <video
+      class="vsl-video"
+      width={v.width}
+      height={v.height}
+      playsinline
+      preload="none"
+      data-src={v.src}
+      title={title}
+      aria-label={title}
+    >
+      <track kind="captions" srclang="pt-BR" label="Português" src={v.captions} />
+    </video>
+
+    <img
+      class="vsl-poster"
+      src={v.poster.small}
+      srcset={`${v.poster.small} 480w, ${v.poster.large} 720w`}
+      sizes="(min-width: 1024px) 340px, (min-width: 420px) 360px, 92vw"
+      width={v.width}
+      height={v.height}
+      alt=""
+      decoding="async"
+      fetchpriority="low"
+    />
+
+    <button type="button" class="vsl-play" data-vsl-play>
+      <span class="vsl-play-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg>
+      </span>
+      <span class="vsl-play-txt">
+        <strong data-vsl-label>Assistir ao vídeo</strong>
+        <span>{v.durationLabel} · com som</span>
+      </span>
+    </button>
+
+    <p class="vsl-error" data-vsl-error hidden>
+      O vídeo não carregou. <a href={v.src} target="_blank" rel="noopener">Abrir o vídeo</a>
+    </p>
+
+    <noscript>
+      <video class="vsl-video vsl-noscript" width={v.width} height={v.height} controls playsinline preload="none" poster={v.poster.small} src={v.src}></video>
+    </noscript>
+  </div>
+
+  <p class="vsl-note">
+    <Icon name="check" size={16} />
+    <span>Preço, garantia e detalhes já estão na página: não precisa assistir até o fim.</span>
+  </p>
+
+  <div class="vsl-cta">
+    <CtaButton location="video" block />
+  </div>
+</div>
+
+<style>
+  .vsl {
+    width: min(100%, 360px);
+    margin-inline: auto;
+  }
+  .vsl-frame {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    border-radius: var(--radius-xl);
+    background: var(--green-900);
+    box-shadow: var(--shadow-lg);
+    outline: 1px solid rgb(23 63 44 / 0.12);
+    outline-offset: -1px;
+  }
+  .vsl-video,
+  .vsl-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .vsl-video {
+    background: transparent;
+  }
+  .vsl-poster {
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .vsl-frame.is-started .vsl-poster,
+  .vsl-frame.is-started .vsl-play {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .vsl-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    background: radial-gradient(closest-side, rgb(15 42 29 / 0.38), rgb(15 42 29 / 0.06));
+    color: #fff;
+    cursor: pointer;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
+  }
+  .vsl-play-ico {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    padding-left: 4px;
+    border-radius: 50%;
+    background: var(--terra-600);
+    box-shadow:
+      0 0 0 8px rgb(255 255 255 / 0.22),
+      0 18px 36px -10px rgb(15 42 29 / 0.7);
+    transition: transform 0.2s var(--ease-out, ease);
+  }
+  .vsl-play:hover .vsl-play-ico {
+    transform: scale(1.06);
+  }
+  .vsl-play:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+    border-radius: var(--radius-xl);
+  }
+  .vsl-play-txt {
+    display: grid;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgb(15 42 29 / 0.78);
+    text-align: center;
+    line-height: 1.25;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .vsl-play-txt strong {
+    font-size: 1rem;
+    font-weight: 750;
+  }
+  .vsl-frame.is-loading .vsl-play-ico {
+    animation: vsl-pulse 1s ease-in-out infinite;
+  }
+  @keyframes vsl-pulse {
+    50% {
+      transform: scale(0.92);
+    }
+  }
+
+  .vsl-error {
+    position: absolute;
+    inset: auto 12px 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: rgb(255 253 248 / 0.95);
+    color: var(--ink);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .vsl-error a {
+    font-weight: 700;
+    color: var(--green-800);
+  }
+  .vsl-noscript {
+    z-index: 2;
+  }
+
+  .vsl-note {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 0.875rem;
+    font-weight: 550;
+    color: var(--ink-2);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .vsl-note :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--green-700);
+  }
+
+  .vsl-cta {
+    margin-top: 16px;
+  }
+  /* No desktop o botão do texto do hero fica ao lado do vídeo: o segundo botão seria repetição. */
+  @media (min-width: 1024px) {
+    .vsl {
+      width: min(100%, 340px);
+    }
+    .vsl-cta {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vsl-play-ico,
+    .vsl-poster {
+      transition: none;
+    }
+    .vsl-frame.is-loading .vsl-play-ico {
+      animation: none;
+    }
+  }
+</style>

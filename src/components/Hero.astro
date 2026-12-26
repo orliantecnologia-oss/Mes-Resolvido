@@ -6,6 +6,7 @@ import { offer } from '../config/offer';
 import { keepShort, splitPrice } from '../lib/format';
 import CtaButton from './CtaButton.astro';
 import Icon from './Icon.astro';
+import VslVideo from './VslVideo.astro';
 
 const price = splitPrice(offer.priceLabel);
 ---
@@ -53,6 +54,9 @@ const price = splitPrice(offer.priceLabel);
     </div>
 
     <div class="hero-visual">
+      {offer.video.enabled ? (
+        <VslVideo />
+      ) : (
       <div class="hero-figure">
         <div class="hero-photo">
           <Picture
@@ -81,6 +85,7 @@ const price = splitPrice(offer.priceLabel);
           class="hero-cover"
         />
       </div>
+      )}
     </div>
   </div>
 </section>

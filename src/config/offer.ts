@@ -96,6 +96,24 @@ export const offer = {
      */
     shareImage: 'quadrada' as 'quadrada' | 'larga',
   },
+
+  // --- Vídeo do topo (VSL vertical) ---------------------------------------------
+  /**
+   * Arquivos em public/video/. A página usa só a versão web 720×1280; a mestre
+   * 1080×1920 fica fora do site (anúncios). O vídeo nunca toca sozinho: carrega a
+   * capa primeiro e só baixa o MP4 quando chega perto da tela (só os metadados)
+   * ou quando a pessoa toca em "assistir". Para tirar o vídeo do topo: enabled: false.
+   */
+  video: {
+    enabled: true,
+    src: '/video/mes-resolvido-vsl-vertical-web-720x1280.mp4',
+    poster: { small: '/video/capa-poster-480x854.webp', large: '/video/capa-poster-720x1280.webp' },
+    /** Faixa de legendas opcional (as legendas grandes já estão gravadas na imagem). */
+    captions: '/video/legendas.vtt',
+    width: 720,
+    height: 1280,
+    durationLabel: '56 s',
+  },
 };
 
 export type Offer = typeof offer;

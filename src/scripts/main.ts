@@ -4,6 +4,7 @@
  * 2. Abas da "Semana 1 aberta".
  * 3. Barra de compra fixa.
  * 4. Animações de entrada ao rolar.
+ * 5. Vídeo do topo (VSL): capa primeiro, vídeo só no toque.
  */
 import { buildCheckoutUrl, getAttributionParams } from '../lib/checkout';
 
@@ -155,3 +156,84 @@ if ('IntersectionObserver' in window) {
 } else {
   revealEls.forEach((el) => el.classList.add('is-in'));
 }
+
+/* ------------------------------------------------------------------ */
+/* 5. Vídeo do topo (VSL)                                               */
+/* ------------------------------------------------------------------ */
+/*
+ * Nunca toca sozinho. Ordem de carga: capa → (perto da tela) só os metadados do MP4
+ * → (toque em "Assistir") o vídeo com som. Se o navegador recusar o play(), a capa e o
+ * botão voltam. Ao sair totalmente da tela, o vídeo pausa; a pessoa retoma quando quiser.
+ */
+document.querySelectorAll<HTMLElement>('[data-vsl]').forEach((frame) => {
+  const video = frame.querySelector('video');
+  const play = frame.querySelector<HTMLButtonElement>('[data-vsl-play]');
+  const label = frame.querySelector<HTMLElement>('[data-vsl-label]');
+  const errorBox = frame.querySelector<HTMLElement>('[data-vsl-error]');
+  const poster = frame.querySelector<HTMLImageElement>('.vsl-poster');
+  if (!video || !play) return;
+
+  const attach = (preload: 'metadata' | 'auto') => {
+    if (!video.getAttribute('src')) {
+      // Mesma capa que a <img> já baixou: vem do cache, sem segundo download.
+      if (poster?.currentSrc) video.poster = poster.currentSrc;
+      video.preload = preload;
+      video.src = video.dataset.src || '';
+    } else if (preload === 'auto') {
+      video.preload = 'auto';
+    }
+  };
+
+  const showCover = (text: string) => {
+    frame.classList.remove('is-started', 'is-loading');
+    video.removeAttribute('controls');
+    if (label) label.textContent = text;
+  };
+
+  // Só os metadados (alguns KB) quando o bloco chega perto da tela.
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          attach('metadata');
+          near.disconnect();
+        }
+      },
+      { rootMargin: '200px 0px' },
+    );
+    near.observe(frame);
+
+    // Pausa ao sair de vez da tela (não retoma sozinho).
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !video.paused) video.pause();
+    }).observe(frame);
+  }
+
+  play.addEventListener('click', () => {
+    if (errorBox) errorBox.hidden = true;
+    attach('auto');
+    frame.classList.add('is-loading');
+    video.muted = false;
+    const started = video.play();
+    // Esconde a capa já no toque; os controles nativos aparecem no lugar.
+    frame.classList.add('is-started');
+    video.setAttribute('controls', '');
+    if (started) {
+      started
+        .then(() => video.focus({ preventScroll: true }))
+        .catch((err: DOMException) => {
+          if (err?.name === 'AbortError') return;
+          showCover('Toque para assistir');
+          play.focus({ preventScroll: true });
+        });
+    }
+  });
+
+  video.addEventListener('playing', () => frame.classList.remove('is-loading'));
+  video.addEventListener('error', () => {
+    showCover('Tentar de novo');
+    video.removeAttribute('src');
+    video.load();
+    if (errorBox) errorBox.hidden = false;
+  });
+});
