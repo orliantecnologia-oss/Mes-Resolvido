@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import cover from '../assets/images/03-mockup-principal-capa.webp';
 import membersBanner from '../assets/images/12-open-graph.webp';
 import { offer } from '../config/offer';
-import { keepShort, nbsp, perUnit, splitPrice } from '../lib/format';
+import { brl, keepShort, nbsp, perUnit, splitPrice } from '../lib/format';
 import CtaButton from './CtaButton.astro';
 import Icon from './Icon.astro';
 import type { IconName } from './Icon.astro';
@@ -107,6 +107,14 @@ const modules: { icon: IconName; label: string }[] = [
               <Icon name="shield" size={18} />
               <span><strong>Garantia de {offer.guaranteeDays} dias</strong>, contados da data da compra.</span>
             </li>
+            <li>
+              <Icon name="tag" size={18} />
+              <span>
+                <strong>Complemento opcional, vendido à parte:</strong> {offer.bumpName} por
+                <span class="nowrap">{nbsp(offer.bumpPriceLabel)}</span>. Com ele, o total do pedido é
+                <strong class="nowrap">{brl(offer.price + offer.bumpPrice)}</strong>.
+              </span>
+            </li>
           </ul>
 
           <CtaButton block location="oferta" class="oc-cta" />
@@ -144,7 +152,8 @@ const modules: { icon: IconName; label: string }[] = [
             <p>
               Compre, abra a Semana 1, faça a lista e o preparo na sua cozinha. Se em até {offer.guaranteeDays} dias,
               contados da data da compra, você achar que o {offer.productName} não serve para a sua casa, peça o reembolso pela Cakto ou pelo e-mail
-              <a href={`mailto:${offer.supportEmail}`} class="nowrap">{offer.supportEmail}</a> e o valor pago é devolvido.
+              <a href={`mailto:${offer.supportEmail}`} class="nowrap">{offer.supportEmail}</a> e o valor pago é devolvido. O
+              complemento opcional, se comprado, tem a mesma garantia.
             </p>
             <a class="guarantee-link" href="/reembolso">Ler a política de reembolso</a>
           </div>

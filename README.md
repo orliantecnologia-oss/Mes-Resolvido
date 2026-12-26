@@ -110,7 +110,13 @@ Para uso local, copie `.env.example` para `.env`.
 - Ao carregar: `PageView`. Em seguida, `ViewContent` com `content_name`, `value: 29.90` e `currency: "BRL"`.
 - No clique de qualquer botão de compra: `InitiateCheckout`.
 - **Purchase nunca é disparado na página.** Configure o pixel 1175075588266403 no produto, dentro da Cakto, para ela disparar o Purchase depois do pagamento.
-- Há fallback `<noscript>` (PageView).
+- **Aviso de cookies** (`cookieConsent` em `offer.ts`):
+  - `'opt-in'` (padrão): o script da Meta só carrega depois de "Aceitar". Os eventos esperam na fila; se a pessoa recusar, a fila é descartada. A escolha fica no navegador (`mr:cookies`) e pode ser mudada em "Preferências de cookies", no rodapé. No celular, o aviso só aparece depois que a pessoa rola para além do botão do hero, para não cobrir preço e botão.
+  - `'opt-out'`: o pixel carrega e a pessoa pode recusar. `'off'`: sem aviso.
+  - Em `'opt-in'` o fallback `<noscript>` não entra, porque sem JavaScript não há como pedir consentimento. Ele volta em `'opt-out'` e `'off'`.
+  - Com `'opt-in'`, a Meta recebe menos eventos (só de quem aceita). É o modo mais seguro; a decisão final é da revisão jurídica.
+- **Atenção, InitiateCheckout em dobro:** a Cakto também dispara InitiateCheckout ao abrir o checkout. Com o evento do botão da página, cada clique pode contar 2 vezes no Gerenciador. Decida um dos dois: desligar o InitiateCheckout da Cakto (se a configuração do produto permitir) ou trocar o evento do botão por um evento personalizado.
+- **Pix pago depois:** só chega à Meta se o token da API de Conversões estiver colado na configuração do pixel na Cakto. Deixe desligado o "Purchase ao gerar Pix".
 - O script da Meta carrega depois da página, para não pesar na primeira dobra.
 - **Em `localhost` o pixel não envia nada:** os eventos ficam em `window.__pixelLog`, para teste. Para enviar de verdade em localhost, abra com `?pixel=on`. Isso suja os dados do pixel; use só se precisar.
 
@@ -231,8 +237,8 @@ O `.gitignore` já deixa de fora `node_modules/`, `dist/`, `.astro/`, `.vercel/`
 
 ## Antes de publicar — o que trocar
 
-1. **Identidade legal do vendedor:** `sellerLegalName`, `sellerDocument` e `sellerAddress`.
-2. **Números reais do teste na cozinha** (`kitchenTest`): tempo, valor da compra, potes, porções e onde foi o teste.
+1. **Identidade legal do vendedor:** `sellerLegalName`, `sellerDocument` e `sellerAddress`. LGPD: `dpoName` (encarregado; `null` se for dispensado como pequeno agente) e `privacyEmail` (canal de dados pessoais). Reembolso: `refundProcessing` (em quanto tempo o estorno é pedido na Cakto).
+2. **Números reais do teste na cozinha** (`kitchenTest`): tempo, valor da compra, potes, porções e onde foi o teste. Enquanto estiverem como `PREENCHER`, o bloco "Números do nosso teste" e as frases do FAQ que dependem deles **não aparecem** na página.
    - Tempo e porções **ainda não foram medidos**.
    - A página não promete tempo de preparo (nem "em até 2h") como garantido; mantenha assim.
 3. **Semana 1 real** em `semana1.ts`, com `isExample: false`.
@@ -256,8 +262,12 @@ O `.gitignore` já deixa de fora `node_modules/`, `dist/`, `.astro/`, `.vercel/`
   - Se o link do checkout já tiver um parâmetro, ele não pode aparecer duplicado.
 - [ ] **Pixel** (Meta Pixel Helper, no domínio publicado):
   - PageView e ViewContent (29.90, BRL) ao carregar;
-  - InitiateCheckout no clique;
-  - nenhum Purchase na página.
+  - antes de aceitar o aviso de cookies, nada é enviado;
+  - depois de aceitar: 1 PageView e 1 ViewContent (29.90, BRL) por carregamento e 1 InitiateCheckout por clique;
+  - nenhum Purchase na página (use o Test Events do Gerenciador de Eventos);
+  - confira se a Cakto também envia InitiateCheckout (ver "InitiateCheckout em dobro").
+- [ ] **Aviso de cookies:** Aceitar e Recusar funcionam; "Preferências de cookies" no rodapé reabre; o aviso não cobre o botão do hero no celular.
+- [ ] **Total com o complemento:** a página mostra R$ 42,80 (R$ 29,90 + R$ 12,90). No checkout ativo, o complemento vem desmarcado e o total com ele é R$ 42,80.
 - [ ] **Vídeo do topo:**
   - preço e botão aparecem antes do vídeo (celular) ou ao lado dele (computador);
   - nada toca sozinho; ao tocar em "Assistir", toca com som e mostra os controles;

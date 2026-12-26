@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import trustImg from '../assets/images/11-garantia-e-confianca.webp';
 import { offer } from '../config/offer';
-import { isHidden } from '../lib/pending';
+import { hasValue } from '../lib/pending';
 import { nbsp } from '../lib/format';
 import Pending from './Pending.astro';
 
@@ -83,7 +83,7 @@ const kt = offer.kitchenTest;
             espaço antes do dia do preparo. Potes retangulares e empilháveis ocupam menos lugar que os redondos.
           </p>
           {
-            !isHidden(kt.containers) && (
+            hasValue(kt.containers) && (
               <p>
                 No nosso teste, a semana usou <Pending value={kt.containers} label="potes usados no teste" />.
               </p>
@@ -99,7 +99,7 @@ const kt = offer.kitchenTest;
         </summary>
         <div class="qa-a">
           {
-            !isHidden(kt.prepTime) ? (
+            hasValue(kt.prepTime) ? (
               <p>
                 No nosso teste da Semana 1, o preparo principal levou{' '}
                 <Pending value={kt.prepTime} label="tempo medido na cozinha" />. O seu tempo pode variar com a prática, o
@@ -167,8 +167,9 @@ const kt = offer.kitchenTest;
           <p>
             Você tem {offer.guaranteeDays} dias de garantia, contados da data da compra. Se achar que o
             {offer.productName} não serve para a sua casa, peça o reembolso dentro desse prazo, pela Cakto ou pelo e-mail
-            <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>, e o valor pago é devolvido. As regras
-            completas estão na <a href="/reembolso">política de reembolso</a>.
+            <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>, e o valor pago é devolvido: no Pix, para a conta de origem; no cartão, por estorno na fatura. Se você
+            comprou o {offer.bumpName}, ele tem a mesma garantia, e você pode pedir o reembolso dos dois ou de um só. As
+            regras completas estão na <a href="/reembolso">política de reembolso</a>.
           </p>
         </div>
       </details>

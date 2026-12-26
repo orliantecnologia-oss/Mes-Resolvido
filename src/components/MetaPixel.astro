@@ -10,6 +10,10 @@
  * fbevents.js só é baixado depois do carregamento da página ou na primeira
  * interação. Nenhum evento se perde: eles esperam na fila.
  *
+ * Consentimento (offer.cookieConsent): em 'opt-in' o fbevents.js só é baixado depois de
+ * "Aceitar" no aviso de cookies; até lá os eventos esperam na fila e, se a pessoa recusar,
+ * a fila é descartada. A escolha fica em localStorage ('mr:cookies' = granted | denied).
+ *
  * Modo teste: em localhost os eventos NÃO vão para a Meta; aparecem no console
  * e em window.__pixelLog. Para enviar de verdade em localhost, abra com ?pixel=on.
  */
@@ -21,6 +25,7 @@ interface Props {
 
 const { viewContent = false } = Astro.props;
 const pixelId = offer.metaPixelId;
+const consentMode = offer.cookieConsent;
 const content = {
   content_name: offer.productName,
   content_type: 'product',
@@ -30,7 +35,7 @@ const content = {
 };
 ---
 
-<script is:inline define:vars={{ pixelId, content, viewContent }}>
+<script is:inline define:vars={{ pixelId, content, viewContent, consentMode }}>
   (function (/** @type {any} */ w, d) {
     if (w.fbq) return;
     var host = location.hostname;
@@ -55,9 +60,27 @@ const content = {
     n.queue = [];
     n.dryRun = dry;
 
+    var KEY = 'mr:cookies';
+    var choice = null;
+    try { choice = localStorage.getItem(KEY); } catch (e) {}
+    function allowed() {
+      if (consentMode === 'off') return true;
+      if (consentMode === 'opt-out') return choice !== 'denied';
+      return choice === 'granted';
+    }
+    /** Chamado pelo aviso de cookies (CookieBanner.astro). */
+    w.__setCookieConsent = function (granted) {
+      choice = granted ? 'granted' : 'denied';
+      try { localStorage.setItem(KEY, choice); } catch (e) {}
+      if (granted) load();
+      else if (!requested) n.queue.length = 0;
+      else if (w.console) console.info('[Meta Pixel] recusado: recarregue a página para parar de vez.');
+    };
+    w.__cookieChoice = function () { return choice; };
+
     var requested = false;
     function load() {
-      if (requested || dry) return;
+      if (requested || dry || !allowed()) return;
       requested = true;
       var s = d.createElement('script');
       s.async = true;

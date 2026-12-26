@@ -1,4 +1,8 @@
 /** Troca espaços por espaço inquebrável: "R$ 29,90" nunca quebra no meio da linha. */
+/** 42.8 → "R$ 42,80" */
+export const brl = (value: number): string =>
+  'R$\u00A0' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
 export const nbsp = (text: string): string => text.replace(/ /g, '\u00A0');
 
 /**

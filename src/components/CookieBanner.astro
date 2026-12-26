@@ -1,0 +1,146 @@
+---
+/**
+ * Aviso de cookies do Pixel da Meta (offer.cookieConsent).
+ * - Aparece enquanto não houver escolha salva (no celular, só depois do botão do hero);
+ *   "Aceitar" e "Recusar" têm o mesmo peso visual.
+ * - "Preferências de cookies" no rodapé ([data-cookie-prefs]) abre o aviso de novo.
+ * - A compra funciona igual com ou sem aceite: o aviso não bloqueia a página.
+ * O texto é uma base: ajuste com a revisão jurídica.
+ */
+import { offer } from '../config/offer';
+
+const enabled = offer.cookieConsent !== 'off';
+---
+
+{
+  enabled && (
+    <div class="ck" role="region" aria-label="Aviso de cookies" data-cookie-banner hidden>
+      <p class="ck-text">
+        Usamos o Pixel da Meta para medir anúncios. Recusar não muda a compra.{' '}
+        <a href="/privacidade#cookies">Privacidade</a>
+      </p>
+      <div class="ck-actions">
+        <button type="button" class="ck-btn" data-cookie="denied">Recusar</button>
+        <button type="button" class="ck-btn" data-cookie="granted">Aceitar</button>
+      </div>
+    </div>
+  )
+}
+
+{
+  enabled && (
+    <script is:inline>
+      (function () {
+        var box = document.querySelector('[data-cookie-banner]');
+        if (!box) return;
+        var root = document.documentElement;
+        function open() {
+          box.hidden = false;
+          root.classList.add('cookie-open');
+        }
+        function close() {
+          box.hidden = true;
+          root.classList.remove('cookie-open');
+        }
+        var choice = window.__cookieChoice ? window.__cookieChoice() : null;
+        // No celular o aviso cobriria o preço e o botão do hero: ele espera a pessoa rolar
+        // para além do botão. Em 'opt-in' nada é enviado antes do aceite, então esperar não muda nada.
+        var heroCta = document.getElementById('hero-cta');
+        var narrow = window.matchMedia('(max-width: 1023px)').matches;
+        if (!choice) {
+          if (heroCta && narrow && 'IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+              var e = entries[0];
+              if (!e.isIntersecting && e.boundingClientRect.top < 0) {
+                io.disconnect();
+                if (!(window.__cookieChoice && window.__cookieChoice())) open();
+              }
+            });
+            io.observe(heroCta);
+          } else {
+            open();
+          }
+        }
+        box.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-cookie]');
+          if (!btn) return;
+          if (window.__setCookieConsent) window.__setCookieConsent(btn.getAttribute('data-cookie') === 'granted');
+          close();
+        });
+        document.addEventListener('click', function (e) {
+          if (e.target.closest('[data-cookie-prefs]')) {
+            open();
+            var first = box.querySelector('button');
+            if (first) first.focus();
+          }
+        });
+      })();
+    </script>
+  )
+}
+
+<style>
+  .ck {
+    position: fixed;
+    z-index: 60;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--cream-50);
+    box-shadow: var(--shadow-lg);
+    color: var(--ink);
+  }
+  .ck[hidden] {
+    display: none;
+  }
+  .ck-text {
+    flex: 1 1 300px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .ck-text a {
+    font-weight: 650;
+    color: var(--green-800);
+  }
+  .ck-actions {
+    display: flex;
+    gap: 8px;
+    flex: 1 0 auto;
+    justify-content: flex-end;
+  }
+  .ck-btn {
+    flex: 1 0 auto;
+    min-height: 44px;
+    min-width: 96px;
+    padding: 6px 14px;
+    border: 1.5px solid var(--green-800);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--green-800);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ck-btn:hover {
+    background: var(--green-800);
+    color: #fff;
+  }
+  .ck-btn:focus-visible {
+    outline: 3px solid var(--terra-600);
+    outline-offset: 2px;
+  }
+  /* Com o aviso aberto, a barra de compra fixa não aparece por cima dele. */
+  :global(html.cookie-open [data-sticky]) {
+    visibility: hidden;
+  }
+</style>

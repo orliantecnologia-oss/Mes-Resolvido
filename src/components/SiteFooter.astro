@@ -1,6 +1,7 @@
 ---
 import { offer } from '../config/offer';
 import BrandMark from './BrandMark.astro';
+import { isHidden } from '../lib/pending';
 import Pending from './Pending.astro';
 
 const year = new Date().getFullYear();
@@ -42,6 +43,26 @@ const year = new Date().getFullYear();
         <Pending value={offer.sellerAddress} label="endereço" />
       </p>
       <p>
+        Privacidade e dados pessoais (LGPD):
+        <a href={`mailto:${offer.privacyEmail}?subject=Dados%20pessoais`}>{offer.privacyEmail}</a>
+        {
+          !isHidden(offer.dpoName) && (
+            <>
+              <span class="ft-sep" aria-hidden="true">·</span>
+              Encarregado: <Pending value={offer.dpoName} label="encarregado" />
+            </>
+          )
+        }
+        {
+          offer.cookieConsent !== 'off' && (
+            <>
+              <span class="ft-sep" aria-hidden="true">·</span>
+              <button type="button" class="ft-cookie" data-cookie-prefs>Preferências de cookies</button>
+            </>
+          )
+        }
+      </p>
+      <p>
           Produto digital: acesso completo e imediato na área de membros da Cakto após a confirmação do pagamento.
           Nenhum item físico é enviado.
         </p>
@@ -54,6 +75,16 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  .ft-cookie {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
   .footer {
     padding-block: 56px calc(40px + env(safe-area-inset-bottom));
     background: var(--green-950);

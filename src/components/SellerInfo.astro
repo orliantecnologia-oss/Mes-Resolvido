@@ -4,6 +4,7 @@
  * endereço físico e eletrônico). Os dados vêm de src/config/offer.ts.
  */
 import { offer } from '../config/offer';
+import { isHidden } from '../lib/pending';
 import Pending from './Pending.astro';
 ---
 
@@ -23,6 +24,18 @@ import Pending from './Pending.astro';
   <div>
     <dt>E-mail</dt>
     <dd><a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a></dd>
+  </div>
+  {
+    !isHidden(offer.dpoName) && (
+      <div>
+        <dt>Encarregado (LGPD)</dt>
+        <dd><Pending value={offer.dpoName} label="encarregado pelo tratamento de dados" /></dd>
+      </div>
+    )
+  }
+  <div>
+    <dt>Dados pessoais</dt>
+    <dd><a href={`mailto:${offer.privacyEmail}?subject=Dados%20pessoais`}>{offer.privacyEmail}</a></dd>
   </div>
 </dl>
 

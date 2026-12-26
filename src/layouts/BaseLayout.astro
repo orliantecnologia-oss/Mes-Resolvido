@@ -5,6 +5,7 @@ import shareSquare from '../assets/images/03-mockup-principal-quadrada.webp';
 import shareWide from '../assets/images/12-open-graph.webp';
 import { offer } from '../config/offer';
 import MetaPixel from '../components/MetaPixel.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
   title?: string;
@@ -87,6 +88,8 @@ const ld = jsonLd && { ...jsonLd, image: ogImage };
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    {/* Sem JavaScript não há como pedir consentimento: em 'opt-in' o pixel de reserva não entra. */}
+    {offer.cookieConsent !== 'opt-in' && (
     <noscript>
       <img
         height="1"
@@ -96,6 +99,8 @@ const ld = jsonLd && { ...jsonLd, image: ogImage };
         src={`https://www.facebook.com/tr?id=${offer.metaPixelId}&ev=PageView&noscript=1`}
       />
     </noscript>
+    )}
     <slot />
+    <CookieBanner />
   </body>
 </html>

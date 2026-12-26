@@ -31,6 +31,8 @@ export const offer = {
   /** Adicional oferecido no checkout da Cakto (order bump). */
   bumpName: 'Cafés e Lanches Sem Caos',
   bumpPriceLabel: 'R$ 12,90',
+  /** Valor numérico do adicional: a página soma com o preço e mostra o total do pedido com ele (R$ 42,80). */
+  bumpPrice: 12.9,
 
   /** Link do checkout. Os parâmetros da visita (UTMs, fbclid...) são somados automaticamente. */
   checkoutUrl: 'https://pay.cakto.com.br/ccny3fa_1549319',
@@ -47,6 +49,26 @@ export const offer = {
   /** CPF ou CNPJ. */
   sellerDocument: 'PREENCHER ANTES DE PUBLICAR',
   sellerAddress: 'PREENCHER ANTES DE PUBLICAR',
+
+  // --- LGPD ----------------------------------------------------------------------
+  /**
+   * Encarregado pelo tratamento de dados (LGPD, art. 41). Pequenos agentes (pessoa física,
+   * MEI, ME, EPP) podem ser dispensados de indicar um nome (Resolução CD/ANPD nº 2/2022),
+   * mas precisam manter um canal de contato. Use null para não mostrar a linha "Encarregado".
+   */
+  dpoName: 'PREENCHER' as string | null,
+  /** Canal para pedidos sobre dados pessoais (acesso, correção, exclusão). */
+  privacyEmail: 'rodrigotechpro@gmail.com',
+  /**
+   * Aviso de cookies do Pixel da Meta:
+   * - 'opt-in' (padrão, mais seguro): o pixel só carrega depois de "Aceitar";
+   * - 'opt-out': o pixel carrega e a pessoa pode recusar;
+   * - 'off': sem aviso. Decida com a revisão jurídica.
+   */
+  cookieConsent: 'opt-in' as 'opt-in' | 'opt-out' | 'off',
+
+  /** Em quanto tempo o estorno é pedido na Cakto depois do pedido de reembolso. Ex.: "até 2 dias úteis". */
+  refundProcessing: 'PREENCHER',
 
   /** Por quanto tempo a compradora tem acesso à área de membros. Ex.: "12 meses" ou "acesso vitalício". */
   accessPeriod: 'PREENCHER',
@@ -87,7 +109,7 @@ export const offer = {
   seo: {
     title: 'Mês Resolvido — 48 almoços e jantares com lista e preparo',
     description:
-      'Cardápio de 4 semanas para casas de 2 a 4 pessoas: lista de compras por setor, quantidades para 2 ou 4 e um preparo principal por semana. R$ 29,90, pagamento único.',
+      'Cardápio de 4 semanas para casas de 2 a 4 pessoas: lista de compras por setor, quantidades para 2 ou 4 pessoas e um preparo principal por semana. R$ 29,90, pagamento único.',
     /**
      * Imagem de compartilhamento (WhatsApp, Facebook, X):
      * - 'quadrada': 1200×1200, tirada do mockup 03 (é o que o briefing pede);
@@ -112,7 +134,7 @@ export const offer = {
     captions: '/video/legendas.vtt',
     width: 720,
     height: 1280,
-    durationLabel: '56 s',
+    durationLabel: '55 s',
   },
 };
 

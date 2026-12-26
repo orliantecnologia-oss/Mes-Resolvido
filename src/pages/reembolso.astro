@@ -5,6 +5,7 @@
  */
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { offer } from '../config/offer';
+import Pending from '../components/Pending.astro';
 
 const toc = [
   { id: 'prazo', label: 'Prazo da garantia' },
@@ -57,7 +58,11 @@ const toc = [
 
   <section aria-labelledby="como-volta">
     <h2 id="como-volta">3. Como o dinheiro volta</h2>
-    <p>Recebido o pedido dentro do prazo, o estorno é solicitado na Cakto sem demora.</p>
+    <p>
+      Recebido o pedido dentro do prazo, o estorno é solicitado na Cakto em
+      <Pending value={offer.refundProcessing} label="prazo para pedir o estorno" />. O dinheiro volta pelo mesmo meio
+      usado no pagamento:
+    </p>
     <ul class="lg-doc-list">
       <li><strong>Pix:</strong> o valor é devolvido para a conta de onde saiu o pagamento.</li>
       <li>
@@ -81,8 +86,9 @@ const toc = [
   <section aria-labelledby="adicional">
     <h2 id="adicional">5. Adicional {offer.bumpName}</h2>
     <p>
-      Se você comprou o adicional no mesmo pedido, ele segue esta mesma política. Diga no seu pedido se quer o
-      reembolso dos dois produtos ou de apenas um.
+      O {offer.bumpName} é um complemento opcional, vendido à parte por {offer.bumpPriceLabel}. Se você o comprou no
+      mesmo pedido, ele tem a mesma garantia de {offer.guaranteeDays} dias, contados da compra, e volta pelo mesmo
+      meio de pagamento. Diga no seu pedido se quer o reembolso dos dois produtos ou de apenas um.
     </p>
   </section>
 

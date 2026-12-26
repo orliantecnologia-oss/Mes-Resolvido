@@ -10,6 +10,16 @@
 import { offer } from '../config/offer';
 import CtaButton from './CtaButton.astro';
 import Icon from './Icon.astro';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+/** Transcrição gerada do próprio legendas.vtt: o texto da página e as legendas nunca ficam diferentes. */
+const vtt = readFileSync(join(process.cwd(), 'public', offer.video.captions), 'utf-8');
+const transcript = vtt
+  .split(/\r?\n\r?\n/)
+  .filter((block) => block.includes('-->'))
+  .map((block) => block.split(/\r?\n/).slice(1).join(' ').trim())
+  .join(' ');
 
 const v = offer.video;
 const title = `Vídeo de apresentação do ${offer.productName}`;
@@ -65,6 +75,15 @@ const title = `Vídeo de apresentação do ${offer.productName}`;
     <Icon name="check" size={16} />
     <span>Preço, garantia e detalhes já estão na página: não precisa assistir até o fim.</span>
   </p>
+  <p class="vsl-note vsl-bump">
+    O complemento {offer.bumpName}, que aparece no fim do vídeo, é opcional e vendido à parte, por
+    <span class="nowrap">{offer.bumpPriceLabel}</span>.
+  </p>
+
+  <details class="vsl-transcript">
+    <summary>Ler a transcrição do vídeo</summary>
+    <p>{transcript}</p>
+  </details>
 
   <div class="vsl-cta">
     <CtaButton location="video" block />
@@ -206,8 +225,39 @@ const title = `Vídeo de apresentação do ${offer.productName}`;
     color: var(--green-700);
   }
 
+  .vsl-bump {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .vsl-transcript {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .vsl-transcript summary {
+    display: inline-block;
+    min-height: 44px;
+    padding: 10px 6px;
+    font-weight: 650;
+    color: var(--green-800);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .vsl-transcript p {
+    margin-top: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--cream-50);
+    text-align: left;
+    line-height: 1.55;
+  }
   .vsl-cta {
-    margin-top: 16px;
+    margin-top: 12px;
   }
   /* No desktop o botão do texto do hero fica ao lado do vídeo: o segundo botão seria repetição. */
   @media (min-width: 1024px) {

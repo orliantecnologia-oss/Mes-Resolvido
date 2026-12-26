@@ -6,7 +6,7 @@
  */
 import { semana1 } from '../config/semana1';
 import { offer } from '../config/offer';
-import { isHidden } from '../lib/pending';
+import { hasValue } from '../lib/pending';
 import Icon from './Icon.astro';
 import Pending from './Pending.astro';
 
@@ -16,7 +16,7 @@ const testItems = [
   { label: 'Valor da compra da semana', value: kt.groceryCost, icon: 'cart' as const },
   { label: 'Potes usados no preparo', value: kt.containers, icon: 'jar' as const },
   { label: 'Porções rendidas', value: kt.portions, icon: 'plate' as const },
-].filter((item) => !isHidden(item.value));
+].filter((item) => hasValue(item.value)); // só números medidos; sem dado real, o bloco some
 
 const tabs = [
   { id: 'cardapio', label: 'Cardápio', icon: 'calendar' as const },
@@ -45,9 +45,7 @@ const free = semana1.menu.length * 2 - planned;
           <p class="week-example">
             <span class="pending">
               <span class="pending-tag">Exemplo</span>
-              <span class="pending-label">
-                Prévia ilustrativa. Troque pela Semana 1 real em src/config/semana1.ts e mude isExample para false.
-              </span>
+              <span class="pending-label">Prévia de exemplo do formato da semana.</span>
             </span>
           </p>
         )
@@ -211,7 +209,7 @@ const free = semana1.menu.length * 2 - planned;
             </ul>
           </div>
           {
-            !isHidden(kt.prepTime) && (
+            hasValue(kt.prepTime) && (
               <p class="prep-time">
                 <Icon name="clock" size={18} />
                 <span>
@@ -275,7 +273,7 @@ const free = semana1.menu.length * 2 - planned;
               </div>
             ))}
           </dl>
-          {!isHidden(kt.context) && (
+          {hasValue(kt.context) && (
             <p class="kitchen-note">
               Teste feito em <Pending value={kt.context} label="onde e quando foi o teste" />. Os seus números vão
               variar com o mercado, a região e a prática.
