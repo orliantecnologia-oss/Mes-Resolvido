@@ -53,12 +53,13 @@ export const offer = {
   checkoutFee: 0.99 as number | null,
 
   // --- Identidade do vendedor (rodapé e páginas legais) -----------------------
-  // TODO(Rodrigo): dados reais de quem vende (pessoa física ou empresa). Não invente:
-  // enquanto estiverem como PREENCHER, a página mostra um selo "Preencher" e o check:publish bloqueia.
-  sellerLegalName: 'PREENCHER ANTES DE PUBLICAR',
-  /** CPF ou CNPJ. */
-  sellerDocument: 'PREENCHER ANTES DE PUBLICAR',
-  sellerAddress: 'PREENCHER ANTES DE PUBLICAR',
+  // Dados informados por Rodrigo em 26/12/2026. Se algum voltar a ser 'PREENCHER', o build trava.
+  sellerLegalName: 'Rodrigo Gomes de Oliveira',
+  /** Tipo do documento exibido antes do número: 'CPF' ou 'CNPJ'. */
+  sellerDocumentLabel: 'CPF' as 'CPF' | 'CNPJ',
+  sellerDocument: '129.683.557-08',
+  /** Endereço físico completo (Decreto 7.962/2013): rua, número, bairro, cidade, UF e CEP. */
+  sellerAddress: 'Rua Amado Cerqueira Bastos',
 
   // --- LGPD ----------------------------------------------------------------------
   /**
@@ -66,7 +67,7 @@ export const offer = {
    * MEI, ME, EPP) podem ser dispensados de indicar um nome (Resolução CD/ANPD nº 2/2022),
    * mas precisam manter um canal de contato. Use null para não mostrar a linha "Encarregado".
    */
-  dpoName: 'PREENCHER' as string | null,
+  dpoName: null as string | null, // dispensado: pequeno agente de tratamento (Res. CD/ANPD nº 2/2022)
   /** Canal para pedidos sobre dados pessoais (acesso, correção, exclusão). */
   privacyEmail: 'rodrigotechpro@gmail.com',
   /**
@@ -78,13 +79,13 @@ export const offer = {
   cookieConsent: 'opt-in' as 'opt-in' | 'opt-out' | 'off',
 
   /** Em quanto tempo o estorno é pedido na Cakto depois do pedido de reembolso. Ex.: "até 2 dias úteis". */
-  refundProcessing: 'PREENCHER',
+  refundProcessing: 'até 7 dias úteis após a aprovação do reembolso',
 
   /** Por quanto tempo a compradora tem acesso à área de membros. Ex.: "12 meses" ou "acesso vitalício". */
-  accessPeriod: 'PREENCHER',
+  accessPeriod: '12 meses',
 
   /** Data da última revisão dos termos e políticas. Ex.: "26 de dezembro de 2026". */
-  legalUpdatedAt: 'PREENCHER',
+  legalUpdatedAt: '26 de dezembro de 2026',
 
   // --- Entrega -----------------------------------------------------------------
   /**

@@ -14,7 +14,7 @@ import Pending from './Pending.astro';
     <dd><Pending value={offer.sellerLegalName} label="nome legal do vendedor" /></dd>
   </div>
   <div>
-    <dt>CPF/CNPJ</dt>
+    <dt>{offer.sellerDocumentLabel}</dt>
     <dd><Pending value={offer.sellerDocument} label="CPF ou CNPJ" /></dd>
   </div>
   <div>
@@ -25,14 +25,18 @@ import Pending from './Pending.astro';
     <dt>E-mail</dt>
     <dd><a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a></dd>
   </div>
-  {
-    !isHidden(offer.dpoName) && (
-      <div>
-        <dt>Encarregado (LGPD)</dt>
-        <dd><Pending value={offer.dpoName} label="encarregado pelo tratamento de dados" /></dd>
-      </div>
-    )
-  }
+  <div>
+    <dt>Encarregado (LGPD)</dt>
+    <dd>
+      {
+        isHidden(offer.dpoName) ? (
+          'Dispensado como agente de tratamento de pequeno porte (Resolução CD/ANPD nº 2/2022). Os pedidos sobre dados pessoais vão para o canal abaixo.'
+        ) : (
+          <Pending value={offer.dpoName} label="encarregado pelo tratamento de dados" />
+        )
+      }
+    </dd>
+  </div>
   <div>
     <dt>Dados pessoais</dt>
     <dd><a href={`mailto:${offer.privacyEmail}?subject=Dados%20pessoais`}>{offer.privacyEmail}</a></dd>
