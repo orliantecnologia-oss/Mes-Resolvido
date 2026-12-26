@@ -1,0 +1,108 @@
+---
+import { Picture } from 'astro:assets';
+import mockup from '../assets/images/03-mockup-principal.webp';
+import { offer } from '../config/offer';
+import { nbsp } from '../lib/format';
+import CtaButton from './CtaButton.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="final on-dark" aria-labelledby="final-title" data-sticky-hide>
+  <div class="container">
+    <div class="final-card" data-reveal>
+      <div class="final-copy">
+        <h2 id="final-title" class="h2">O próximo mês pode começar <em>resolvido.</em></h2>
+        <p class="lead">
+          48 almoços e jantares, 4 listas de compras, 4 preparos principais.
+          <span class="nowrap">{nbsp(offer.priceLabel)}</span>, pagamento único, com {offer.guaranteeDays} dias de garantia.
+        </p>
+        <div class="final-actions">
+          <CtaButton location="final" />
+          <p class="final-micro">
+            <Icon name="shield" size={17} />
+            <span>Acesso completo e imediato pela Cakto após a confirmação&nbsp;·{" "}<span class="nowrap">Garantia de {offer.guaranteeDays} dias da compra</span></span>
+          </p>
+        </div>
+      </div>
+      <div class="final-visual">
+        <Picture
+          src={mockup}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[320, 480, 640, 900]}
+          sizes="(min-width: 900px) 380px, 300px"
+          quality={72}
+          loading="lazy"
+          alt={`${offer.productName}: capa do material com 48 almoços e jantares, 4 semanas organizadas e quantidades para casas de 2 e 4.`}
+          class="final-img"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final {
+    padding-block: clamp(64px, 9vw, 112px);
+    background: var(--green-900);
+  }
+  .final-card {
+    position: relative;
+    display: grid;
+    gap: 32px;
+    padding: clamp(28px, 5vw, 56px);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(60% 80% at 100% 0%, rgb(232 154 107 / 0.18), transparent 60%),
+      radial-gradient(circle at 1.5px 1.5px, rgb(255 247 234 / 0.06) 1.3px, transparent 1.7px) 0 0 / 26px 26px,
+      var(--green-800);
+    border: 1px solid rgb(255 247 234 / 0.12);
+    overflow: hidden;
+  }
+  @media (min-width: 900px) {
+    .final-card {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: center;
+      gap: 48px;
+    }
+  }
+  .final-actions {
+    margin-top: 28px;
+    max-width: 520px;
+  }
+  .final-actions :global(.btn) {
+    width: 100%;
+  }
+  .final-micro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: rgb(255 247 234 / 0.82);
+    text-align: center;
+  }
+  .final-micro :global(svg) {
+    flex: none;
+    color: var(--terra-300);
+  }
+  /* Mockup do produto: abaixo do botão no celular, à direita no desktop. */
+  .final-visual {
+    justify-self: center;
+    width: 100%;
+    max-width: 300px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.6);
+  }
+  @media (min-width: 900px) {
+    .final-visual {
+      max-width: 380px;
+    }
+  }
+  .final-visual :global(.final-img) {
+    width: 100%;
+    height: auto;
+  }
+</style>

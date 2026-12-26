@@ -1,0 +1,28 @@
+{
+  "name": "mes-resolvido",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Página de vendas do Mês Resolvido — 48 almoços e jantares com lista e preparo.",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:publish": "node scripts/check-publish.mjs",
+    "imagens": "node scripts/preparar-imagens.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
+}

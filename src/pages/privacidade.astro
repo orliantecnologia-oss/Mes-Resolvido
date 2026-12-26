@@ -1,0 +1,232 @@
+---
+/**
+ * Política de privacidade (LGPD). Texto-base: revise com quem cuida da parte
+ * jurídica antes de publicar, principalmente a base legal do Pixel da Meta
+ * (veja o README, seção "Cookies e consentimento").
+ */
+import LegalLayout from '../layouts/LegalLayout.astro';
+import SellerInfo from '../components/SellerInfo.astro';
+import { offer } from '../config/offer';
+
+const toc = [
+  { id: 'controlador', label: 'Quem cuida dos seus dados' },
+  { id: 'dados', label: 'Quais dados são tratados' },
+  { id: 'finalidades', label: 'Para que usamos' },
+  { id: 'compartilhamento', label: 'Com quem compartilhamos' },
+  { id: 'cookies', label: 'Cookies e como controlar' },
+  { id: 'retencao', label: 'Por quanto tempo guardamos' },
+  { id: 'direitos', label: 'Seus direitos' },
+  { id: 'seguranca', label: 'Segurança e alterações' },
+];
+---
+
+<LegalLayout
+  title="Política de privacidade"
+  description={`Como o ${offer.productName} trata dados pessoais na página de vendas e na compra, conforme a LGPD.`}
+  toc={toc}
+>
+  <ul slot="summary">
+    <li>Esta página não tem formulário: aqui você não digita nome, e-mail nem telefone.</li>
+    <li>O Pixel da Meta mede visitas e anúncios. Você pode bloquear os cookies no navegador e comprar normalmente.</li>
+    <li>Os dados da compra são coletados pela Cakto, na página de pagamento. Não temos acesso ao número do cartão.</li>
+    <li>Não vendemos dados pessoais. Para exercer seus direitos, escreva para {offer.supportEmail}.</li>
+  </ul>
+
+  <p>
+    Esta política explica quais dados pessoais são tratados quando você visita a página do
+    <strong>{offer.productName}</strong> e quando compra, para que eles são usados e como exercer seus direitos pela
+    Lei Geral de Proteção de Dados (Lei 13.709/2018, a LGPD).
+  </p>
+
+  <section aria-labelledby="controlador">
+    <h2 id="controlador">1. Quem cuida dos seus dados</h2>
+    <p>O controlador dos dados tratados nesta página é:</p>
+    <SellerInfo />
+    <p>
+      O e-mail <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a> é o canal de atendimento para
+      qualquer assunto sobre os seus dados pessoais.
+    </p>
+  </section>
+
+  <section aria-labelledby="dados">
+    <h2 id="dados">2. Quais dados são tratados</h2>
+
+    <h3>Quando você visita a página</h3>
+    <ul class="lg-doc-list">
+      <li>
+        <strong>Dados técnicos de acesso:</strong> endereço IP, data e hora, página visitada, navegador e tipo de
+        aparelho. Eles são registrados pela hospedagem do site (Vercel) para entregar a página com segurança.
+      </li>
+      <li>
+        <strong>Eventos do Pixel da Meta:</strong> visita à página, visualização do produto e clique para ir ao
+        pagamento, junto com o endereço da página, informações técnicas do navegador e os cookies da Meta descritos
+        na seção 5.
+      </li>
+      <li>
+        <strong>Parâmetros de campanha:</strong> quando o endereço da página traz parâmetros como utm_source,
+        utm_medium, utm_campaign, utm_content, utm_term ou fbclid, eles são guardados no armazenamento da sessão do
+        navegador (sessionStorage), que é apagado quando você fecha a aba, e repassados ao link de pagamento para
+        indicar de qual anúncio ou campanha veio a visita.
+      </li>
+    </ul>
+    <p>Esta página não tem formulário: nenhum nome, e-mail ou telefone é pedido aqui.</p>
+
+    <h3>Quando você compra</h3>
+    <p>
+      O pagamento é feito na página da Cakto, que coleta os dados necessários para a compra (como nome, e-mail, CPF,
+      telefone e dados de pagamento) e os trata conforme os próprios termos e política de privacidade. A Cakto
+      compartilha conosco as informações necessárias para liberar o acesso, prestar suporte e cumprir obrigações
+      legais, como nome, e-mail e dados do pedido. Os dados completos do cartão ficam com a Cakto e seus parceiros de
+      pagamento: nós não temos acesso a eles.
+    </p>
+
+    <h3>Quando você fala com o suporte</h3>
+    <p>
+      Se você escrever para o suporte, tratamos o seu endereço de e-mail e o conteúdo da mensagem para responder e
+      resolver o pedido.
+    </p>
+  </section>
+
+  <section aria-labelledby="finalidades">
+    <h2 id="finalidades">3. Para que usamos e com qual base legal</h2>
+    <table class="lg-table">
+      <thead>
+        <tr>
+          <th scope="col">Finalidade</th>
+          <th scope="col">Base legal (LGPD, art. 7º)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Entregar a página com segurança e evitar abusos</td>
+          <td>Legítimo interesse (inciso IX)</td>
+        </tr>
+        <tr>
+          <td>Medir visitas e o desempenho dos anúncios e mostrar anúncios a quem visitou a página (Pixel da Meta)</td>
+          <td>Legítimo interesse (inciso IX), com direito de oposição</td>
+        </tr>
+        <tr>
+          <td>Levar os parâmetros de campanha até a página de pagamento</td>
+          <td>Legítimo interesse (inciso IX)</td>
+        </tr>
+        <tr>
+          <td>Processar a compra, liberar o acesso, prestar suporte e cumprir a garantia</td>
+          <td>Execução de contrato (inciso V)</td>
+        </tr>
+        <tr>
+          <td>Cumprir obrigações legais, como as fiscais e as de defesa do consumidor</td>
+          <td>Cumprimento de obrigação legal (inciso II)</td>
+        </tr>
+        <tr>
+          <td>Defender direitos em processo judicial, administrativo ou arbitral</td>
+          <td>Exercício regular de direitos (inciso VI)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="compartilhamento">
+    <h2 id="compartilhamento">4. Com quem compartilhamos</h2>
+    <ul class="lg-doc-list">
+      <li><strong>Cakto:</strong> processamento do pagamento, envio do acesso e área de membros.</li>
+      <li><strong>Meta Platforms:</strong> Pixel da Meta, para medição e anúncios.</li>
+      <li><strong>Vercel:</strong> hospedagem do site.</li>
+      <li><strong>Provedor do e-mail de atendimento:</strong> recebe as mensagens enviadas ao suporte.</li>
+      <li><strong>Autoridades públicas:</strong> quando houver obrigação legal ou ordem judicial.</li>
+    </ul>
+    <p>
+      Não vendemos dados pessoais. Meta, Vercel e provedores de e-mail podem armazenar e processar dados em
+      servidores fora do Brasil; essas transferências internacionais ocorrem nas hipóteses do artigo 33 da LGPD.
+    </p>
+  </section>
+
+  <section aria-labelledby="cookies">
+    <h2 id="cookies">5. Cookies e como controlar</h2>
+    <p>
+      Esta página não usa cookies próprios. O Pixel da Meta pode gravar no seu navegador estes cookies:
+    </p>
+    <table class="lg-table">
+      <thead>
+        <tr>
+          <th scope="col">Cookie</th>
+          <th scope="col">Para que serve</th>
+          <th scope="col">Duração</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>_fbp</td>
+          <td>Identifica o navegador para medir visitas e anúncios</td>
+          <td>Até 90 dias desde a última visita, segundo a Meta</td>
+        </tr>
+        <tr>
+          <td>_fbc</td>
+          <td>Guarda o identificador do clique (fbclid) quando você chega por um anúncio</td>
+          <td>Até 90 dias, segundo a Meta</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      A página de pagamento da Cakto fica em outro endereço e tem os próprios cookies, descritos na política da
+      Cakto.
+    </p>
+    <p>
+      <strong>Como controlar:</strong> você pode bloquear ou apagar cookies nas configurações do navegador, usar uma
+      janela anônima ou ajustar suas preferências de anúncios na sua conta da Meta. Bloquear os cookies da Meta não
+      impede a compra.
+    </p>
+  </section>
+
+  <section aria-labelledby="retencao">
+    <h2 id="retencao">6. Por quanto tempo guardamos</h2>
+    <ul class="lg-doc-list">
+      <li><strong>Parâmetros de campanha:</strong> até você fechar a aba do navegador.</li>
+      <li><strong>Cookies da Meta:</strong> até 90 dias, renovados a cada visita, conforme a Meta.</li>
+      <li>
+        <strong>Dados técnicos de acesso:</strong> pelo tempo de retenção da hospedagem e pelo prazo exigido em lei,
+        quando houver.
+      </li>
+      <li>
+        <strong>Dados da compra e do suporte:</strong> enquanto o acesso estiver ativo e, depois, pelo prazo necessário
+        para cumprir obrigações legais e defender direitos.
+      </li>
+    </ul>
+    <p>Depois desses prazos, os dados são apagados ou anonimizados.</p>
+  </section>
+
+  <section aria-labelledby="direitos">
+    <h2 id="direitos">7. Seus direitos</h2>
+    <p>Pelo artigo 18 da LGPD, você pode pedir, a qualquer momento:</p>
+    <ul class="lg-doc-list">
+      <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+      <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+      <li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados fora da lei;</li>
+      <li>portabilidade dos dados a outro fornecedor, nos termos da regulamentação;</li>
+      <li>informação sobre com quem compartilhamos seus dados;</li>
+      <li>eliminação dos dados tratados com o seu consentimento e revogação desse consentimento, quando for o caso;</li>
+      <li>oposição a um tratamento feito com base em legítimo interesse, quando ele descumprir a lei.</li>
+    </ul>
+    <p>
+      Para exercer qualquer um desses direitos, escreva para
+      <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>, de preferência com o e-mail usado na compra.
+      Podemos pedir informações para confirmar a sua identidade. Respondemos nos prazos previstos na LGPD. Você também
+      pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).
+    </p>
+  </section>
+
+  <section aria-labelledby="seguranca">
+    <h2 id="seguranca">8. Segurança, menores e alterações</h2>
+    <p>
+      O site é servido por conexão segura (HTTPS), coletamos apenas o necessário e não guardamos dados de cartão.
+      Nenhum sistema é imune a incidentes: se acontecer um incidente que possa trazer risco ou dano relevante, você e a
+      ANPD serão comunicados, como determina a LGPD.
+    </p>
+    <p>
+      A página e o produto são destinados a adultos. Não coletamos intencionalmente dados de crianças ou
+      adolescentes.
+    </p>
+    <p>
+      Esta política pode ser atualizada. A data da última atualização fica no topo desta página.
+    </p>
+  </section>
+</LegalLayout>

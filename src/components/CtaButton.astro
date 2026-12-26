@@ -1,0 +1,40 @@
+---
+/**
+ * Botão de compra. TODOS os CTAs da página usam este componente:
+ * o atributo data-checkout liga o botão à mesma função de checkout
+ * (preserva UTMs/fbclid e dispara InitiateCheckout no pixel).
+ */
+import { offer } from '../config/offer';
+import { nbsp } from '../lib/format';
+import Icon from './Icon.astro';
+
+interface Props {
+  label?: string;
+  /** Onde o botão está (hero, oferta, final...). Ajuda a depurar. */
+  location: string;
+  size?: 'md' | 'lg';
+  block?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const {
+  label = `Quero meu mês resolvido por ${nbsp(offer.priceLabel)}`,
+  location,
+  size = 'lg',
+  block = false,
+  id,
+  class: className,
+} = Astro.props;
+---
+
+<a
+  href={offer.checkoutUrl}
+  id={id}
+  class:list={['btn', 'btn-primary', size === 'lg' && 'btn-lg', block && 'btn-block', className]}
+  data-checkout
+  data-cta={location}
+>
+  <span>{label}</span>
+  <Icon name="arrow" class="btn-arrow" size={20} strokeWidth={2.2} />
+</a>

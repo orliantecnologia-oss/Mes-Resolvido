@@ -1,0 +1,152 @@
+---
+/**
+ * Barra de compra fixa. Aparece quando o botão do topo sai da tela e some na
+ * seção da oferta, no final e no rodapé (onde já há botão). No celular fica
+ * embaixo; no computador, em cima.
+ */
+import { offer } from '../config/offer';
+import { nbsp } from '../lib/format';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+---
+
+<div class="sticky" data-sticky inert>
+  <div class="container sticky-inner">
+    <div class="sticky-brand">
+      <BrandMark size={30} loading="eager" />
+      <span class="sticky-name">{offer.productName}</span>
+      <span class="sticky-sub">{offer.subtitle}</span>
+    </div>
+    <p class="sticky-price">
+      <strong>{nbsp(offer.priceLabel)}</strong>
+      <span>pagamento único</span>
+    </p>
+    <a class="btn btn-primary sticky-btn" href={offer.checkoutUrl} data-checkout data-cta="sticky">
+      <span class="sl-long">Quero meu mês resolvido</span>
+      <span class="sl-short">Quero o meu</span>
+      <Icon name="arrow" class="btn-arrow" size={18} strokeWidth={2.2} />
+    </a>
+  </div>
+</div>
+
+<style>
+  .sticky {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+    background: rgb(255 253 248 / 0.94);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -10px 30px -12px rgb(15 42 29 / 0.25);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
+    transform: translate3d(0, 110%, 0);
+    transition: transform 0.45s var(--ease-out);
+  }
+  .sticky:global(.is-on) {
+    transform: none;
+  }
+  .sticky-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticky-brand {
+    display: none;
+  }
+  .sticky-price {
+    display: grid;
+    flex: none;
+    line-height: 1.15;
+  }
+  .sticky-price strong {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--green-800);
+  }
+  .sticky-price span {
+    font-size: 0.75rem;
+    font-weight: 650;
+    color: var(--ink-2);
+  }
+  .sticky-btn {
+    flex: 1;
+    min-height: 52px;
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+  /* Rótulo curto em telas estreitas, para o botão caber numa linha só. */
+  .sl-short {
+    display: none;
+  }
+  @media (max-width: 429px) {
+    .sl-long {
+      display: none;
+    }
+    .sl-short {
+      display: inline;
+    }
+  }
+  @media (max-width: 379px) {
+    .sticky-btn {
+      font-size: 0.94rem;
+      padding-inline: 12px;
+    }
+    .sticky-btn :global(.btn-arrow) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .sticky {
+      top: 0;
+      bottom: auto;
+      padding: 10px 0;
+      border-top: 0;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 10px 30px -14px rgb(15 42 29 / 0.3);
+      transform: translate3d(0, -110%, 0);
+    }
+    .sticky-inner {
+      gap: 24px;
+    }
+    .sticky-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .sticky-name {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 620;
+      color: var(--green-800);
+      white-space: nowrap;
+    }
+    .sticky-sub {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+    }
+    .sticky-sub::before {
+      content: '·';
+      margin-right: 10px;
+      color: var(--terra-600);
+    }
+    .sticky-price {
+      text-align: right;
+    }
+    .sticky-btn {
+      flex: none;
+      min-height: 48px;
+      padding: 11px 24px;
+    }
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+import { offer } from '../config/offer';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import { nbsp } from '../lib/format';
+---
+
+<div class="topbar on-dark">
+  <div class="container">
+    <p class="topbar-text">
+      <span>Produto digital</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>Acesso completo e imediato</span>
+      <span class="sep sep-last" aria-hidden="true">·</span>
+      <span class="tb-last">Garantia de {offer.guaranteeDays} dias da compra</span>
+    </p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${offer.productName}, início`}>
+      <BrandMark size={36} loading="eager" />
+      <span class="brand-name">{offer.productName}</span>
+    </a>
+    <div class="header-right">
+      <p class="header-note">
+        <Icon name="shield" size={18} />
+        <span>Garantia de {offer.guaranteeDays} dias</span>
+      </p>
+      <a class="btn btn-primary header-cta" href={offer.checkoutUrl} data-checkout data-cta="header">
+        Quero o meu por {nbsp(offer.priceLabel)}
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    background: var(--green-800);
+    border-bottom: 1px solid rgb(255 247 234 / 0.08);
+  }
+  .topbar-text {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.55em;
+    row-gap: 1px;
+    padding-block: 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: rgb(255 247 234 / 0.92);
+  }
+  .sep {
+    color: var(--terra-300);
+    font-weight: 800;
+  }
+  /* No celular, a garantia desce para a segunda linha (sem separador órfão). */
+  @media (max-width: 520px) {
+    .sep-last {
+      display: none;
+    }
+    .tb-last {
+      flex-basis: 100%;
+      text-align: center;
+    }
+  }
+
+  .site-header {
+    position: relative;
+    z-index: 5;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 48px;
+    text-decoration: none;
+    color: var(--green-800);
+    border-radius: 10px;
+  }
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .header-note {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .header-note :global(svg) {
+    color: var(--green-700);
+  }
+  .header-cta {
+    display: none;
+    min-height: 48px;
+    padding: 11px 22px;
+    font-size: 0.95rem;
+  }
+  @media (min-width: 900px) {
+    .header-note {
+      display: inline-flex;
+    }
+    .header-cta {
+      display: inline-flex;
+    }
+  }
+</style>

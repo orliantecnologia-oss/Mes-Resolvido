@@ -1,0 +1,27 @@
+---
+/**
+ * Mostra o valor de um campo de configuração. Se o valor ainda for "PREENCHER",
+ * exibe um selo tracejado bem visível, para ninguém publicar sem perceber.
+ */
+import { isPending } from '../lib/pending';
+
+interface Props {
+  value: string | null | undefined;
+  /** Descrição do campo, exibida junto do selo. Ex.: "CPF ou CNPJ". */
+  label?: string;
+}
+
+const { value, label } = Astro.props;
+const pending = isPending(value);
+---
+
+{
+  pending ? (
+    <span class="pending" title={label ? `Campo de configuração: ${label}` : 'Campo de configuração'}>
+      <span class="pending-tag">Preencher</span>
+      {label && <span class="pending-label">{label}</span>}
+    </span>
+  ) : (
+    <Fragment>{value}</Fragment>
+  )
+}

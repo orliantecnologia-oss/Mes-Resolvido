@@ -1,0 +1,192 @@
+---
+/**
+ * Termos de uso. Texto-base: revise com quem cuida da parte jurídica antes de publicar.
+ * Dados do vendedor, prazos e preço vêm de src/config/offer.ts.
+ */
+import LegalLayout from '../layouts/LegalLayout.astro';
+import Pending from '../components/Pending.astro';
+import SellerInfo from '../components/SellerInfo.astro';
+import { offer } from '../config/offer';
+
+const toc = [
+  { id: 'quem-vende', label: 'Quem vende' },
+  { id: 'o-produto', label: 'O que é o produto' },
+  { id: 'o-que-nao-e', label: 'O que o produto não é' },
+  { id: 'pagamento', label: 'Preço e pagamento' },
+  { id: 'entrega', label: 'Entrega e acesso' },
+  { id: 'garantia', label: 'Garantia e arrependimento' },
+  { id: 'licenca', label: 'Licença de uso' },
+  { id: 'resultados', label: 'Resultados e responsabilidades' },
+  { id: 'suporte', label: 'Suporte e privacidade' },
+  { id: 'alteracoes', label: 'Alterações e foro' },
+];
+---
+
+<LegalLayout
+  title="Termos de uso"
+  description={`Regras de compra e de uso do ${offer.productName}: produto digital, pagamento único, entrega completa e imediata, garantia de ${offer.guaranteeDays} dias e licença de uso.`}
+  toc={toc}
+>
+  <ul slot="summary">
+    <li>Produto digital de organização de refeições: 4 semanas de cardápio, listas, preparo e materiais de apoio.</li>
+    <li>Pagamento único de {offer.priceLabel}, no Pix ou no cartão à vista, pela Cakto. Sem assinatura.</li>
+    <li>Entrega completa e imediata: as 4 semanas ficam na área de membros da Cakto após a confirmação do pagamento.</li>
+    <li>Garantia de {offer.guaranteeDays} dias, contados {offer.guaranteeStartsFrom}.</li>
+    <li>Uso pessoal: não é permitido revender nem compartilhar o acesso ou os arquivos.</li>
+    <li>Não é dieta, plano alimentar individual nem orientação de saúde.</li>
+  </ul>
+
+  <p>
+    Estes termos explicam as regras de compra e de uso do <strong>{offer.productName}</strong> — {offer.subtitle}.
+    Ao concluir a compra, você declara que leu e concorda com eles. Se tiver qualquer dúvida, escreva para
+    <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a> antes de comprar.
+  </p>
+
+  <section aria-labelledby="quem-vende">
+    <h2 id="quem-vende">1. Quem vende</h2>
+    <p>O {offer.productName} é vendido por:</p>
+    <SellerInfo />
+    <p>
+      O pagamento é processado pela Cakto, plataforma que também envia o acesso e hospeda a área de membros.
+    </p>
+  </section>
+
+  <section aria-labelledby="o-produto">
+    <h2 id="o-produto">2. O que é o produto</h2>
+    <p>
+      O {offer.productName} é um produto 100% digital de planejamento e organização de refeições. Ele reúne, para 4
+      semanas:
+    </p>
+    <ul class="lg-doc-list">
+      <li>
+        cardápios com 12 almoços e jantares planejados e 2 refeições livres por semana, somando 48 refeições
+        planejadas no mês;
+      </li>
+      <li>uma lista de compras por semana, organizada por setor do mercado, com quantidades para casas de 2 e de 4 pessoas;</li>
+      <li>um roteiro do preparo principal de cada semana, com bases que viram refeições ao longo dos dias;</li>
+      <li>um Plano B de 30 minutos para a semana em que o dia de preparo não acontecer;</li>
+      <li>mapa de conservação, etiquetas para imprimir, trocas de ingredientes e planilha de compras.</li>
+    </ul>
+    <p>
+      O acesso é feito pela área de membros da Cakto, com o e-mail usado na compra. Período de acesso:
+      <Pending value={offer.accessPeriod} label="período de acesso" />. Nenhum item físico é enviado.
+    </p>
+  </section>
+
+  <section aria-labelledby="o-que-nao-e">
+    <h2 id="o-que-nao-e">3. O que o produto não é</h2>
+    <p>
+      O {offer.productName} é conteúdo culinário e de organização da rotina. Ele <strong>não é</strong> dieta, plano
+      alimentar individual, programa de emagrecimento, tratamento, nem orientação nutricional ou médica. As receitas
+      não foram pensadas para nenhuma condição de saúde específica.
+    </p>
+    <p>
+      Se você ou alguém da casa tem alergia, intolerância, restrição alimentar ou alguma condição de saúde, confira
+      cada ingrediente antes de preparar e siga a orientação do seu médico ou nutricionista.
+    </p>
+    <p>
+      As orientações de conservação seguem boas práticas gerais de segurança dos alimentos. Confira sempre o estado
+      dos alimentos, a validade e as instruções das embalagens, e mantenha geladeira e freezer na temperatura
+      adequada.
+    </p>
+  </section>
+
+  <section aria-labelledby="pagamento">
+    <h2 id="pagamento">4. Preço e pagamento</h2>
+    <p>
+      O preço é <strong>{offer.priceLabel}</strong>, em pagamento único. Não é assinatura e não há cobrança
+      recorrente. O pagamento é feito na página da Cakto, por Pix ou cartão à vista.
+    </p>
+    <p>
+      Na página de pagamento pode aparecer um adicional opcional, o <strong>{offer.bumpName}</strong>, por
+      {offer.bumpPriceLabel}. Ele só é cobrado se você escolher incluí-lo no pedido.
+    </p>
+    <p>
+      O valor dos ingredientes não está incluído no preço e varia conforme a região, o mercado e a época do ano.
+    </p>
+  </section>
+
+  <section aria-labelledby="entrega">
+    <h2 id="entrega">5. Entrega e acesso</h2>
+    <p>
+      Depois que o pagamento é confirmado, a Cakto envia o acesso para o e-mail usado na compra. O tempo de
+      confirmação depende do meio de pagamento: o Pix é confirmado pelo banco e o cartão depende da aprovação da
+      operadora.
+    </p>
+    <p>
+      Se o e-mail não chegar, confira a caixa de spam e as abas de promoções. Se ainda assim não encontrar, escreva
+      para <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>.
+    </p>
+    <p>
+      A entrega é <strong>completa e imediata</strong>: assim que o pagamento é confirmado, as 4 semanas, as listas,
+      as etiquetas, a planilha e os demais materiais ficam disponíveis de uma vez na área de membros da Cakto. Se você
+      incluiu o {offer.bumpName} no pedido, ele fica disponível no mesmo momento.
+    </p>
+  </section>
+
+  <section aria-labelledby="garantia">
+    <h2 id="garantia">6. Garantia e direito de arrependimento</h2>
+    <p>
+      Você tem <strong>{offer.guaranteeDays} dias</strong>, contados {offer.guaranteeStartsFrom}, para pedir o
+      reembolso integral do valor pago. Esse prazo inclui e amplia o direito de arrependimento de 7 dias previsto no
+      artigo 49 do Código de Defesa do Consumidor.
+    </p>
+    <p>
+      Como pedir e como o dinheiro volta estão explicados na <a href="/reembolso">Política de reembolso</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="licenca">
+    <h2 id="licenca">7. Licença de uso e direitos autorais</h2>
+    <p>
+      Ao comprar, você recebe uma licença pessoal, não exclusiva e intransferível para usar o material na sua casa.
+      Você pode imprimir as folhas para uso próprio.
+    </p>
+    <p>Não é permitido:</p>
+    <ul class="lg-doc-list">
+      <li>revender, emprestar ou compartilhar o acesso, os arquivos ou as senhas;</li>
+      <li>publicar o conteúdo, no todo ou em parte, em sites, redes sociais, grupos ou aplicativos de mensagem;</li>
+      <li>usar o material em cursos, consultorias ou outros produtos comerciais.</li>
+    </ul>
+    <p>
+      Textos, cardápios, listas, roteiros, planilhas, imagens e a marca {offer.productName} são protegidos pela Lei
+      de Direitos Autorais (Lei 9.610/1998). O uso fora destes termos pode levar ao cancelamento do acesso, sem
+      prejuízo das medidas legais cabíveis.
+    </p>
+  </section>
+
+  <section aria-labelledby="resultados">
+    <h2 id="resultados">8. Resultados e responsabilidades</h2>
+    <p>
+      O {offer.productName} ajuda a planejar e organizar as refeições, mas o resultado depende de como cada casa usa
+      o material. Tempo de preparo, quantidade de potes e gasto no mercado variam conforme a cozinha, os
+      equipamentos, a região e as escolhas de cada pessoa. Por isso, não prometemos economia, tempo ou resultado
+      específico.
+    </p>
+    <p>
+      Quem prepara as refeições é responsável pelo preparo, pela higiene e pela conservação dos alimentos na própria
+      cozinha.
+    </p>
+  </section>
+
+  <section aria-labelledby="suporte">
+    <h2 id="suporte">9. Suporte e privacidade</h2>
+    <p>
+      O atendimento é feito pelo e-mail <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>. O
+      tratamento de dados pessoais está descrito na <a href="/privacidade">Política de privacidade</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="alteracoes">
+    <h2 id="alteracoes">10. Alterações destes termos e foro</h2>
+    <p>
+      Estes termos podem ser atualizados. A versão em vigor é sempre a publicada nesta página, com a data da última
+      atualização no topo. As condições de uma compra já feita (preço, conteúdo contratado e garantia) são as que
+      valiam na data da compra.
+    </p>
+    <p>
+      Estes termos seguem as leis brasileiras, em especial o Código de Defesa do Consumidor. Fica eleito o foro do
+      domicílio do consumidor para resolver qualquer questão relacionada a eles.
+    </p>
+  </section>
+</LegalLayout>

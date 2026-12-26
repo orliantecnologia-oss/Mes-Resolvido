@@ -1,0 +1,100 @@
+---
+/**
+ * Política de reembolso. Texto-base: revise antes de publicar e confirme na Cakto
+ * que a garantia do produto (e do adicional) está configurada com o mesmo prazo.
+ */
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { offer } from '../config/offer';
+
+const toc = [
+  { id: 'prazo', label: 'Prazo da garantia' },
+  { id: 'como-pedir', label: 'Como pedir' },
+  { id: 'como-volta', label: 'Como o dinheiro volta' },
+  { id: 'depois', label: 'Depois do reembolso' },
+  { id: 'adicional', label: `Adicional ${offer.bumpName}` },
+  { id: 'outros-casos', label: 'Outros casos' },
+];
+---
+
+<LegalLayout
+  title="Política de reembolso"
+  description={`Garantia de ${offer.guaranteeDays} dias do ${offer.productName}: como pedir o reembolso e como o dinheiro volta no Pix e no cartão.`}
+  toc={toc}
+>
+  <ul slot="summary">
+    <li>Prazo: {offer.guaranteeDays} dias, contados {offer.guaranteeStartsFrom}.</li>
+    <li>Valor: reembolso integral do que foi pago.</li>
+    <li>Como pedir: e-mail para {offer.supportEmail} ou pelos canais da Cakto.</li>
+    <li>Pix volta para a conta de origem; no cartão, o estorno aparece na fatura conforme a operadora.</li>
+  </ul>
+
+  <p>
+    Você tem {offer.guaranteeDays} dias para decidir se o <strong>{offer.productName}</strong> serve para a sua casa.
+    Esta página explica como pedir o reembolso e como o dinheiro volta.
+  </p>
+
+  <section aria-labelledby="prazo">
+    <h2 id="prazo">1. Prazo da garantia</h2>
+    <p>
+      Você pode pedir o reembolso integral em até <strong>{offer.guaranteeDays} dias corridos</strong>, contados
+      {offer.guaranteeStartsFrom}. Esse prazo inclui e amplia o direito de arrependimento de 7 dias previsto no artigo
+      49 do Código de Defesa do Consumidor.
+    </p>
+  </section>
+
+  <section aria-labelledby="como-pedir">
+    <h2 id="como-pedir">2. Como pedir</h2>
+    <ol class="lg-doc-list">
+      <li>
+        Escreva para <a href={`mailto:${offer.supportEmail}?subject=Reembolso`}>{offer.supportEmail}</a> com o assunto
+        “Reembolso”.
+      </li>
+      <li>Informe o nome e o e-mail usados na compra e, se tiver, o número do pedido que aparece no e-mail da Cakto.</li>
+      <li>Se quiser, conte o motivo. Isso ajuda a melhorar o material.</li>
+    </ol>
+    <p>Você também pode pedir o reembolso pelos canais de atendimento da Cakto.</p>
+  </section>
+
+  <section aria-labelledby="como-volta">
+    <h2 id="como-volta">3. Como o dinheiro volta</h2>
+    <p>Recebido o pedido dentro do prazo, o estorno é solicitado na Cakto sem demora.</p>
+    <ul class="lg-doc-list">
+      <li><strong>Pix:</strong> o valor é devolvido para a conta de onde saiu o pagamento.</li>
+      <li>
+        <strong>Cartão:</strong> o valor é estornado e aparece na fatura conforme o calendário da operadora do cartão,
+        que pode ser na fatura atual ou nas seguintes.
+      </li>
+    </ul>
+    <p>
+      Depois que o estorno é feito, o prazo para o dinheiro aparecer depende do banco ou da operadora do cartão.
+    </p>
+  </section>
+
+  <section aria-labelledby="depois">
+    <h2 id="depois">4. Depois do reembolso</h2>
+    <p>
+      Com o reembolso, a licença de uso termina: o acesso à área de membros é encerrado e os arquivos baixados ou
+      impressos não devem continuar sendo usados.
+    </p>
+  </section>
+
+  <section aria-labelledby="adicional">
+    <h2 id="adicional">5. Adicional {offer.bumpName}</h2>
+    <p>
+      Se você comprou o adicional no mesmo pedido, ele segue esta mesma política. Diga no seu pedido se quer o
+      reembolso dos dois produtos ou de apenas um.
+    </p>
+  </section>
+
+  <section aria-labelledby="outros-casos">
+    <h2 id="outros-casos">6. Outros casos</h2>
+    <p>
+      <strong>Cobrança em duplicidade ou acesso não recebido:</strong> não depende do prazo de garantia. Escreva
+      para o suporte e o valor cobrado indevidamente é devolvido.
+    </p>
+    <p>
+      <strong>Fora do prazo:</strong> pedidos feitos depois de {offer.guaranteeDays} dias não são cobertos pela
+      garantia, exceto nos casos previstos em lei.
+    </p>
+  </section>
+</LegalLayout>

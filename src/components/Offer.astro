@@ -1,0 +1,648 @@
+---
+import { Picture } from 'astro:assets';
+import cover from '../assets/images/03-mockup-principal-capa.webp';
+import membersBanner from '../assets/images/12-open-graph.webp';
+import { offer } from '../config/offer';
+import { keepShort, nbsp, perUnit, splitPrice } from '../lib/format';
+import CtaButton from './CtaButton.astro';
+import Icon from './Icon.astro';
+import type { IconName } from './Icon.astro';
+
+const price = splitPrice(offer.priceLabel);
+const perMeal = perUnit(offer.price, 48);
+
+const included = [
+  '4 semanas de cardápios: 48 almoços e jantares',
+  'Listas de compras por setor do mercado',
+  'Quantidades para casa de 2 e casa de 4',
+  'Roteiro do preparo principal de cada semana',
+  'Plano B de 30 minutos',
+  'Mapa de conservação e etiquetas para imprimir',
+  'Trocas de ingredientes',
+  'Planilha de compras e orçamento',
+];
+
+const modules: { icon: IconName; label: string }[] = [
+  { icon: 'calendar', label: 'Semana 1' },
+  { icon: 'calendar', label: 'Semana 2' },
+  { icon: 'calendar', label: 'Semana 3' },
+  { icon: 'calendar', label: 'Semana 4' },
+  { icon: 'bolt', label: 'Plano B de 30 minutos' },
+  { icon: 'snow', label: 'Conservação e etiquetas' },
+  { icon: 'swap', label: 'Trocas de ingredientes' },
+  { icon: 'sheet', label: 'Planilha de compras' },
+];
+---
+
+<section class="section offer on-dark" id="oferta" aria-labelledby="offer-title" data-sticky-hide>
+  <div class="offer-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow">A oferta</p>
+      <h2 id="offer-title" class="h2">
+        Um mês inteiro decidido por <em class="nowrap">{nbsp(offer.priceLabel)}.</em>
+      </h2>
+      <p class="lead">
+        Sem mensalidade e sem assinatura. Você paga uma vez e recebe as 4 semanas completas assim que o pagamento é
+        confirmado.
+      </p>
+    </div>
+
+    <div class="offer-grid">
+      <div class="offer-col">
+        <div class="offer-card" data-reveal>
+          <div class="oc-ribbon">Pagamento único</div>
+          <div class="oc-head">
+            <Picture
+              src={cover}
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[120, 180, 240]}
+              sizes="96px"
+              quality={75}
+              loading="lazy"
+              alt={`Capa do ${offer.productName}`}
+              class="oc-cover"
+            />
+            <div>
+              <p class="oc-name">{offer.productName}</p>
+              <p class="oc-sub">{offer.subtitle}</p>
+            </div>
+          </div>
+
+          <ul class="oc-list" role="list">
+            {
+              included.map((item) => (
+                <li>
+                  <Icon name="check" size={18} strokeWidth={2.6} />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="oc-price">
+            <p class="oc-price-val">
+              <span class="oc-cur">{price.currency}</span><span class="oc-num">{price.value}</span>
+            </p>
+            <p class="oc-price-meta">
+              <strong>Pagamento único</strong>
+              <span>{keepShort(offer.paymentLabel)}</span>
+            </p>
+          </div>
+          <p class="oc-per">
+            Dá cerca de <strong class="nowrap">R$&nbsp;{perMeal}</strong> por refeição planejada. Os ingredientes você
+            compra no seu mercado.
+          </p>
+
+          <ul class="oc-terms" role="list">
+            <li>
+              <Icon name="device" size={18} />
+              <span>
+                <strong>Entrega completa e imediata.</strong> As 4 semanas, as listas, as etiquetas e a planilha ficam
+                na área de membros da Cakto assim que o pagamento é confirmado.
+              </span>
+            </li>
+            <li>
+              <Icon name="shield" size={18} />
+              <span><strong>Garantia de {offer.guaranteeDays} dias</strong>, contados da data da compra.</span>
+            </li>
+          </ul>
+
+          <CtaButton block location="oferta" class="oc-cta" />
+
+          <ul class="oc-trust" role="list">
+            <li><Icon name="pix" size={18} /> Pix</li>
+            <li><Icon name="card" size={18} /> Cartão à vista</li>
+            <li><Icon name="device" size={18} /> Produto digital</li>
+          </ul>
+          <p class="oc-micro">Pagamento processado pela Cakto. O acesso chega no e-mail usado na compra.</p>
+        </div>
+
+        <div class="guarantee" data-reveal>
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 160 160">
+              <defs>
+                <path id="seal-circle" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"></path>
+              </defs>
+              <circle cx="80" cy="80" r="76" class="seal-bg"></circle>
+              <circle cx="80" cy="80" r="70" class="seal-ring"></circle>
+              <g class="seal-spin">
+                <!-- textLength = circunferência do raio 58 (2π·58 ≈ 364): o texto fecha o círculo sem sobrepor. -->
+                <text class="seal-text"
+                  ><textPath href="#seal-circle" startOffset="0" textLength="364" lengthAdjust="spacing"
+                    >{'GARANTIA · GARANTIA · GARANTIA ·\u00a0'}</textPath
+                  ></text
+                >
+              </g>
+              <text x="80" y="88" text-anchor="middle" class="seal-num">{offer.guaranteeDays}</text>
+              <text x="80" y="110" text-anchor="middle" class="seal-days">DIAS</text>
+            </svg>
+          </div>
+          <div class="guarantee-body">
+            <h3 class="guarantee-title">Garantia de {offer.guaranteeDays} dias</h3>
+            <p>
+              Compre, abra a Semana 1, faça a lista e o preparo na sua cozinha. Se em até {offer.guaranteeDays} dias,
+              contados da data da compra, você achar que o {offer.productName} não serve para a sua casa, peça o reembolso pela Cakto ou pelo e-mail
+              <a href={`mailto:${offer.supportEmail}`} class="nowrap">{offer.supportEmail}</a> e o valor pago é devolvido.
+            </p>
+            <a class="guarantee-link" href="/reembolso">Ler a política de reembolso</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-col">
+        <div class="receive" data-reveal>
+          <h3 class="receive-title">Como você recebe</h3>
+          <ol class="receive-steps" role="list">
+            <li>
+              <span class="rs-n">1</span>
+              <p>Pague no Pix ou no cartão à vista, na página de pagamento da Cakto.</p>
+            </li>
+            <li>
+              <span class="rs-n">2</span>
+              <p>
+                Com o pagamento confirmado, as 4 semanas completas já ficam na área de membros. O acesso chega no
+                e-mail usado na compra.
+              </p>
+            </li>
+            <li>
+              <span class="rs-n">3</span>
+              <p>Abra a Semana 1, escolha casa de 2 ou 4 e faça a primeira lista.</p>
+            </li>
+          </ol>
+
+          <figure class="members">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <Picture
+                  src={membersBanner}
+                  formats={['avif']}
+                  fallbackFormat="webp"
+                  widths={[300, 560]}
+                  sizes="260px"
+                  quality={74}
+                  loading="lazy"
+                  alt={`Banner do ${offer.productName} na área de membros`}
+                  class="phone-banner"
+                />
+                <p class="ph-title">Seus conteúdos</p>
+                <ul class="ph-list" role="list">
+                  {
+                    modules.map((m) => (
+                      <li>
+                        <span class="ph-ico">
+                          <Icon name={m.icon} size={16} />
+                        </span>
+                        <span class="ph-label">{m.label}</span>
+                        <Icon name="arrow" size={14} class="ph-go" />
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+            <figcaption>Ilustração da área de membros. Funciona no celular e no computador.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offer {
+    background: var(--green-800);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .offer-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(45% 35% at 50% 0%, rgb(232 154 107 / 0.16), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgb(44 98 71 / 0.6), transparent 70%),
+      radial-gradient(circle at 1.5px 1.5px, rgb(255 247 234 / 0.06) 1.3px, transparent 1.7px) 0 0 / 26px 26px;
+  }
+
+  .offer-grid {
+    display: grid;
+    gap: 20px;
+    max-width: 1080px;
+    margin: clamp(36px, 5vw, 56px) auto 0;
+  }
+  @media (min-width: 960px) {
+    .offer-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+  }
+  .offer-col {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+
+  /* Cartão da oferta */
+  .offer-card {
+    position: relative;
+    padding: clamp(22px, 4vw, 36px);
+    border-radius: var(--radius-xl);
+    background: var(--cream-50);
+    color: var(--ink);
+    box-shadow:
+      0 0 0 1px rgb(255 247 234 / 0.4),
+      0 40px 80px -30px rgb(0 0 0 / 0.55);
+  }
+  .oc-ribbon {
+    position: absolute;
+    top: 22px;
+    right: -6px;
+    padding: 6px 14px 6px 16px;
+    border-radius: 999px 0 0 999px;
+    background: var(--terra-600);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 14px -6px rgb(158 79 36 / 0.8);
+  }
+  .oc-ribbon::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    border-top: 6px solid var(--terra-700);
+    border-right: 6px solid transparent;
+  }
+  .oc-head {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding-right: 120px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 420px) {
+    .oc-head {
+      padding-right: 0;
+      padding-top: 30px;
+    }
+  }
+  .oc-head :global(.oc-cover) {
+    width: 76px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px -8px rgb(15 42 29 / 0.5);
+    transform: rotate(-3deg);
+  }
+  .oc-name {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 620;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--green-800);
+  }
+  .oc-sub {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .oc-list {
+    display: grid;
+    gap: 2px;
+    margin-top: 18px;
+  }
+  .oc-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 11px;
+    align-items: start;
+    padding: 7px 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .oc-list :global(svg) {
+    margin-top: 2px;
+    color: var(--green-700);
+  }
+  .oc-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .oc-price-val {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 4px;
+    font-family: var(--font-serif);
+    color: var(--green-800);
+    line-height: 1;
+  }
+  .oc-cur {
+    margin-top: 0.5em;
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  .oc-num {
+    font-size: clamp(3.4rem, 2.8rem + 2.6vw, 4.4rem);
+    font-weight: 620;
+    letter-spacing: -0.04em;
+  }
+  .oc-price-meta {
+    display: grid;
+    gap: 2px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+  .oc-price-meta strong {
+    color: var(--ink);
+  }
+  .oc-per {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+  .oc-per strong {
+    color: var(--terra-700);
+  }
+  .offer-card :global(.oc-cta) {
+    margin-top: 20px;
+  }
+  .oc-trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    margin-top: 16px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .oc-trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .oc-trust :global(svg) {
+    color: var(--green-700);
+  }
+  .oc-terms {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--cream-100);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .oc-terms li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .oc-terms :global(svg) {
+    margin-top: 2px;
+    color: var(--green-700);
+  }
+  .oc-terms strong {
+    color: var(--ink);
+  }
+  .oc-micro {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--ink-2);
+  }
+
+  /* Garantia */
+  .guarantee {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: clamp(20px, 3.5vw, 30px);
+    border-radius: var(--radius-lg);
+    background: rgb(255 247 234 / 0.06);
+    border: 1px solid rgb(255 247 234 / 0.16);
+  }
+  @media (max-width: 460px) {
+    .guarantee {
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+  }
+  .seal {
+    width: 112px;
+  }
+  .seal svg {
+    width: 100%;
+    height: auto;
+  }
+  .seal-spin {
+    transform-box: view-box;
+    transform-origin: 80px 80px;
+    animation: spin 36s linear infinite;
+  }
+  .seal-bg {
+    fill: var(--terra-600);
+  }
+  .seal-ring {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.35);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+  }
+  .seal-text {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    fill: #fff;
+  }
+  .seal-num {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    font-weight: 650;
+    fill: #fff;
+    letter-spacing: -1px;
+  }
+  .seal-days {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    fill: #fff;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .guarantee-title {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--cream-100);
+  }
+  .guarantee-body p {
+    margin-top: 8px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: rgb(255 247 234 / 0.86);
+  }
+  .guarantee-body p a {
+    color: var(--cream-100);
+    font-weight: 700;
+  }
+  .guarantee-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--terra-300);
+    text-underline-offset: 4px;
+  }
+
+  /* Como recebe */
+  .receive {
+    padding: clamp(22px, 3.5vw, 32px);
+    border-radius: var(--radius-lg);
+    background: rgb(255 247 234 / 0.06);
+    border: 1px solid rgb(255 247 234 / 0.16);
+  }
+  .receive-title {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--cream-100);
+  }
+  .receive-steps {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .receive-steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .rs-n {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--terra-300);
+    color: var(--green-900);
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .receive-steps p {
+    padding-top: 3px;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: rgb(255 247 234 / 0.9);
+  }
+
+  .members {
+    margin-top: 26px;
+  }
+  .phone {
+    width: min(100%, 270px);
+    margin-inline: auto;
+    padding: 10px;
+    border-radius: 42px;
+    background: linear-gradient(160deg, #22382c, #0b1a12);
+    box-shadow:
+      inset 0 0 0 1.5px rgb(255 255 255 / 0.08),
+      0 30px 60px -20px rgb(0 0 0 / 0.6);
+  }
+  .phone-screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 33px;
+    background: var(--cream-100);
+    padding-bottom: 14px;
+  }
+  .phone-notch {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    z-index: 2;
+    width: 78px;
+    height: 20px;
+    margin-left: -39px;
+    border-radius: 999px;
+    background: #0b1a12;
+  }
+  .phone-screen :global(.phone-banner) {
+    width: 100%;
+    height: auto;
+  }
+  .ph-title {
+    padding: 14px 16px 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .ph-list {
+    display: grid;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .ph-list li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--cream-50);
+    border: 1px solid var(--line-soft);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ph-ico {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--green-800);
+    color: var(--cream-100);
+  }
+  .ph-list :global(.ph-go) {
+    color: var(--terra-600);
+  }
+  .members figcaption {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgb(255 247 234 / 0.75);
+  }
+</style>

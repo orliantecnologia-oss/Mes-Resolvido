@@ -1,0 +1,154 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from './Icon.astro';
+
+const items: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'calendar',
+    title: '4 semanas de cardápios',
+    text: '12 almoços e jantares planejados por semana, mais 2 refeições livres para o que der vontade.',
+  },
+  {
+    icon: 'list',
+    title: 'Listas de compras por setor',
+    text: 'Uma lista por semana, separada por setor do mercado, para comprar sem ficar indo e voltando.',
+  },
+  {
+    icon: 'users',
+    title: 'Quantidades para 2 e 4 pessoas',
+    text: 'Cada item já vem com as duas quantidades. Nada de fazer conta na hora da compra.',
+  },
+  {
+    icon: 'pot',
+    title: 'Roteiro do preparo principal',
+    text: 'A ordem do dia de preparo, passo a passo, para deixar as bases da semana prontas e guardadas.',
+  },
+  {
+    icon: 'bolt',
+    title: 'Plano B de 30 minutos',
+    text: 'Para a semana em que o dia de preparo não aconteceu. A semana segue mesmo assim.',
+  },
+  {
+    icon: 'snow',
+    title: 'Conservação e etiquetas',
+    text: 'Mapa do que vai para a geladeira e para o freezer, com etiquetas para imprimir e datar.',
+  },
+  {
+    icon: 'swap',
+    title: 'Trocas de ingredientes',
+    text: 'Não achou ou não gosta de algum ingrediente? Tem substituição indicada.',
+  },
+  {
+    icon: 'sheet',
+    title: 'Planilha de compras e orçamento',
+    text: 'Para anotar quanto gastou em cada semana e acompanhar o mês.',
+  },
+];
+---
+
+<section class="section included" aria-labelledby="included-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">O que vem no Mês Resolvido</p>
+      <h2 id="included-title" class="h2">Tudo o que a semana precisa, <em>num lugar só.</em></h2>
+      <p class="lead">
+        Não é um caderno de receitas solto. É o mês organizado: o que fazer, o que comprar, quanto comprar, como
+        preparar e onde guardar.
+      </p>
+    </div>
+
+    <ul class="inc-grid" role="list">
+      {
+        items.map((item, i) => (
+          <li class="inc-card" data-reveal style={`--d:${i % 4}`}>
+            <span class="inc-icon">
+              <Icon name={item.icon} size={24} />
+            </span>
+            <h3 class="inc-title">{item.title}</h3>
+            <p class="inc-text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .included {
+    background: var(--cream-100);
+  }
+  .inc-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: clamp(36px, 5vw, 56px);
+  }
+  @media (min-width: 640px) {
+    .inc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1080px) {
+    .inc-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+  }
+  .inc-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    row-gap: 4px;
+    align-content: start;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--cream-50);
+    transition:
+      transform 0.35s var(--ease-out),
+      box-shadow 0.35s var(--ease-out),
+      border-color 0.35s ease;
+  }
+  .inc-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(180 89 43 / 0.35);
+    box-shadow: var(--shadow);
+  }
+  .inc-icon {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--green-800);
+    color: var(--cream-100);
+    transition: transform 0.4s var(--ease-spring);
+  }
+  .inc-card:hover .inc-icon {
+    transform: rotate(-6deg) scale(1.05);
+  }
+  .inc-title {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    color: var(--green-800);
+  }
+  .inc-text {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  @media (min-width: 1080px) {
+    .inc-card {
+      grid-template-columns: 1fr;
+      padding: 26px 24px;
+    }
+    .inc-icon {
+      grid-row: auto;
+      margin-bottom: 16px;
+    }
+  }
+</style>

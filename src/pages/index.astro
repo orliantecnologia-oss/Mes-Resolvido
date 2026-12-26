@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import Facts from '../components/Facts.astro';
+import Pain from '../components/Pain.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import WeekPreview from '../components/WeekPreview.astro';
+import Included from '../components/Included.astro';
+import ForWho from '../components/ForWho.astro';
+import Bump from '../components/Bump.astro';
+import Offer from '../components/Offer.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { offer } from '../config/offer';
+
+const canonical = new URL('/', Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${offer.productName} — ${offer.subtitle}`,
+  description: offer.seo.description,
+  brand: { '@type': 'Brand', name: offer.productName },
+  offers: {
+    '@type': 'Offer',
+    price: offer.price.toFixed(2),
+    priceCurrency: offer.currency,
+    availability: 'https://schema.org/InStock',
+    url: canonical,
+  },
+};
+---
+
+<BaseLayout viewContent jsonLd={jsonLd}>
+  <SiteHeader />
+  <main id="conteudo">
+    <Hero />
+    <Facts />
+    <Pain />
+    <HowItWorks />
+    <WeekPreview />
+    <Included />
+    <ForWho />
+    <Bump />
+    <Offer />
+    <Faq />
+    <FinalCta />
+  </main>
+  <SiteFooter />
+  <StickyCta />
+</BaseLayout>
+
+<script>
+  import '../scripts/main.ts';
+</script>

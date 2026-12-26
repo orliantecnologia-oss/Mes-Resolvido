@@ -1,0 +1,410 @@
+---
+/**
+ * Dor e identificação + virada: o quadro do mês (56 refeições = 48 decididas + 8 livres).
+ * A conta é do próprio produto: 4 semanas × 14 almoços e jantares; 12 planejados e 2 livres por semana.
+ */
+import { semana1, type Meal } from '../config/semana1';
+
+// Tipo largo de propósito: qualquer refeição pode ser livre quando o cardápio mudar.
+const menu: { dayFull: string; lunch: Meal; dinner: Meal }[] = semana1.menu;
+
+const days = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+const dayNames = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+// As refeições livres vêm do cardápio da Semana 1 (índice = dia × 2 + 0 almoço / 1 jantar).
+const FREE = new Set(
+  menu.flatMap((d, i) => [d.lunch.kind === 'livre' ? i * 2 : -1, d.dinner.kind === 'livre' ? i * 2 + 1 : -1]),
+);
+const freeText = menu
+  .flatMap((d) => [
+    d.lunch.kind === 'livre' ? `no almoço de ${d.dayFull.toLowerCase()}` : '',
+    d.dinner.kind === 'livre' ? `no jantar de ${d.dayFull.toLowerCase()}` : '',
+  ])
+  .filter(Boolean)
+  .join(' e ');
+const weeks = [1, 2, 3, 4];
+---
+
+<section class="section pain on-dark" aria-labelledby="pain-title">
+  <div class="pain-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="pain-grid">
+      <div class="pain-clock" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 220 220" class="clock">
+          <circle cx="110" cy="110" r="104" class="clock-ring"></circle>
+          <circle cx="110" cy="110" r="88" class="clock-face"></circle>
+          {
+            Array.from({ length: 12 }, (_, i) => (
+              <line
+                x1="110"
+                y1={i % 3 === 0 ? 30 : 34}
+                x2="110"
+                y2="42"
+                class={i % 3 === 0 ? 'tick tick-major' : 'tick'}
+                transform={`rotate(${i * 30} 110 110)`}
+              />
+            ))
+          }
+          <line x1="110" y1="110" x2="110" y2="158" class="hand hand-h"></line>
+          <line x1="110" y1="110" x2="110" y2="46" class="hand hand-m"></line>
+          <circle cx="110" cy="110" r="7" class="clock-pin"></circle>
+        </svg>
+        <p class="clock-label">18:00</p>
+      </div>
+
+      <div class="pain-copy">
+        <p class="eyebrow">Você conhece essa cena</p>
+        <h2 id="pain-title" class="h2">São 18h. E ninguém sabe o que vai ter no jantar.</h2>
+        <p class="lead">
+          A geladeira abre, fecha, abre de novo. Alguém pergunta “o que tem pra comer?” e a resposta sai no improviso:
+          o mesmo macarrão, o mesmo ovo ou o aplicativo.
+        </p>
+        <ul class="pain-list" role="list">
+          <li data-reveal style="--d:0">Decidir na hora, duas vezes por dia, todos os dias.</li>
+          <li data-reveal style="--d:1">Ir ao mercado sem lista e voltar sem o que faltava.</li>
+          <li data-reveal style="--d:2">Repetir os mesmos três pratos porque não sobra cabeça para pensar em outro.</li>
+          <li data-reveal style="--d:3">Achar no fundo da gaveta, já estragado, o legume que você comprou com boa intenção.</li>
+        </ul>
+        <p class="pain-close">
+          Não é falta de vontade de cozinhar. É falta de um plano que já diga
+          <strong>o que fazer, o que comprar, quanto comprar e em que ordem preparar.</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="month" data-reveal>
+      <div class="month-copy">
+        <p class="month-kicker">Agora imagine o mês assim</p>
+        <p class="month-title">
+          Em 4 semanas são <span class="nowrap">56 almoços e jantares.</span>
+          <em>48 chegam decididos.</em>
+        </p>
+        <p class="month-text">
+          Os outros 8 ficam livres, de propósito: a pizza de sábado, o domingo à noite, a visita que aparece.
+        </p>
+      </div>
+
+      <div class="month-board">
+        <div
+          class="mg"
+          role="img"
+          aria-label={`Quadro de 4 semanas. Em cada semana, 12 almoços e jantares já planejados e 2 refeições livres, ${freeText}.`}
+        >
+          <div class="mg-row mg-head" aria-hidden="true">
+            <span class="mg-label"></span>
+            <div class="mg-days">
+              {days.map((d, i) => <span title={dayNames[i]}>{d}</span>)}
+            </div>
+          </div>
+          {
+            weeks.map((w) => (
+              <div class="mg-row" aria-hidden="true">
+                <span class="mg-label">Sem {w}</span>
+                <div class="mg-days">
+                  {days.map((_, di) => (
+                    <span class="mg-day">
+                      {[0, 1].map((m) => {
+                        const idx = di * 2 + m;
+                        const n = (w - 1) * 14 + idx;
+                        return <i class={FREE.has(idx) ? 'cell free' : 'cell'} style={`--i:${n}`} />;
+                      })}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <ul class="mg-legend" role="list">
+          <li><i class="cell"></i> Planejada (almoço ou jantar)</li>
+          <li><i class="cell free"></i> Livre</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="pain-turn" data-reveal>
+      O <strong>Mês Resolvido</strong> entrega esse plano.
+    </p>
+  </div>
+</section>
+
+<style>
+  .pain {
+    background: var(--green-800);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .pain-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(40% 50% at 12% 18%, rgb(232 154 107 / 0.13), transparent 70%),
+      radial-gradient(50% 60% at 100% 100%, rgb(44 98 71 / 0.55), transparent 70%),
+      radial-gradient(circle at 1.5px 1.5px, rgb(255 247 234 / 0.07) 1.3px, transparent 1.7px) 0 0 / 26px 26px;
+  }
+
+  .pain-grid {
+    display: grid;
+    gap: 36px;
+  }
+  @media (min-width: 960px) {
+    .pain-grid {
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 72px;
+      align-items: center;
+    }
+  }
+
+  /* Relógio */
+  .pain-clock {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .clock {
+    width: clamp(96px, 22vw, 300px);
+    height: auto;
+    overflow: visible;
+  }
+  .clock-ring {
+    fill: none;
+    stroke: rgb(255 247 234 / 0.16);
+    stroke-width: 2;
+  }
+  .clock-face {
+    fill: rgb(255 247 234 / 0.04);
+    stroke: rgb(255 247 234 / 0.5);
+    stroke-width: 2;
+  }
+  .tick {
+    stroke: rgb(255 247 234 / 0.45);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .tick-major {
+    stroke: rgb(255 247 234 / 0.85);
+    stroke-width: 4;
+  }
+  .hand {
+    stroke-linecap: round;
+    transform-box: view-box;
+    transform-origin: 110px 110px;
+  }
+  .hand-h {
+    stroke: var(--terra-300);
+    stroke-width: 8;
+  }
+  .hand-m {
+    stroke: var(--cream-100);
+    stroke-width: 4.5;
+  }
+  .clock-pin {
+    fill: var(--terra-300);
+  }
+  :global(html.js) .pain-clock .hand-m {
+    transform: rotate(-150deg);
+    transition: transform 1.8s var(--ease-spring) 0.2s;
+  }
+  :global(html.js) .pain-clock .hand-h {
+    transform: rotate(-12deg);
+    transition: transform 1.8s var(--ease-out) 0.2s;
+  }
+  :global(html.js) .pain-clock:global(.is-in) .hand {
+    transform: none;
+  }
+  .clock-label {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    color: var(--terra-300);
+  }
+  @media (min-width: 960px) {
+    .pain-clock {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  .pain-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .pain-list li {
+    position: relative;
+    padding: 14px 16px 14px 48px;
+    border: 1px solid rgb(255 247 234 / 0.12);
+    border-radius: var(--radius-sm);
+    background: rgb(255 247 234 / 0.045);
+    line-height: 1.45;
+    color: rgb(255 247 234 / 0.94);
+  }
+  .pain-list li::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    border-radius: 50%;
+    border: 2px solid var(--terra-300);
+    background:
+      linear-gradient(45deg, transparent 44%, var(--terra-300) 44% 56%, transparent 56%),
+      linear-gradient(-45deg, transparent 44%, var(--terra-300) 44% 56%, transparent 56%);
+    background-size: 10px 10px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .pain-close {
+    margin-top: 26px;
+    max-width: 58ch;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: rgb(255 247 234 / 0.86);
+  }
+  .pain-close strong {
+    color: var(--cream-100);
+  }
+
+  /* Quadro do mês */
+  .month {
+    display: grid;
+    gap: 32px;
+    margin-top: clamp(56px, 8vw, 96px);
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid rgb(255 247 234 / 0.14);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, rgb(255 247 234 / 0.07), rgb(255 247 234 / 0.02));
+  }
+  @media (min-width: 960px) {
+    .month {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 56px;
+    }
+  }
+  .month-kicker {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra-300);
+  }
+  .month-title {
+    margin-top: 12px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.6rem);
+    font-weight: 560;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .month-title em {
+    display: block;
+    font-weight: 460;
+    color: var(--terra-300);
+  }
+  .month-text {
+    margin-top: 14px;
+    color: rgb(255 247 234 / 0.82);
+    max-width: 46ch;
+  }
+
+  .mg {
+    display: grid;
+    gap: 9px;
+  }
+  .mg-row {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .mg-label {
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    color: rgb(255 247 234 / 0.75);
+    white-space: nowrap;
+  }
+  .mg-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(4px, 1vw, 10px);
+  }
+  .mg-head span {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: rgb(255 247 234 / 0.6);
+  }
+  .mg-day {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .cell {
+    display: block;
+    aspect-ratio: 1 / 1.25;
+    border-radius: 4px;
+    background: var(--terra-300);
+  }
+  .cell.free {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px rgb(255 247 234 / 0.6);
+  }
+  :global(html.js) .mg .cell {
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 0.35s var(--ease-out),
+      transform 0.45s var(--ease-spring);
+    transition-delay: calc(var(--i) * 14ms + 150ms);
+  }
+  :global(html.js) .month:global(.is-in) .mg .cell,
+  :global(html.reveal-off) .mg .cell {
+    opacity: 1;
+    transform: none;
+  }
+  .mg-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 18px;
+    padding-left: 54px;
+    font-size: 0.85rem;
+    color: rgb(255 247 234 / 0.8);
+  }
+  .mg-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mg-legend .cell {
+    width: 12px;
+  }
+  @media (max-width: 420px) {
+    .mg-legend {
+      padding-left: 0;
+    }
+  }
+
+  .pain-turn {
+    margin-top: clamp(48px, 7vw, 80px);
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+    font-style: italic;
+    font-weight: 440;
+    letter-spacing: -0.015em;
+    color: var(--cream-100);
+  }
+  .pain-turn strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--terra-300);
+  }
+</style>

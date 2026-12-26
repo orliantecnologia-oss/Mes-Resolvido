@@ -1,0 +1,78 @@
+---
+/**
+ * Meta Pixel.
+ *
+ * - PageView ao carregar; ViewContent na página de vendas (viewContent=true).
+ * - InitiateCheckout é disparado pelos botões de compra (src/scripts/main.ts).
+ * - Purchase NUNCA é disparado aqui: é responsabilidade do checkout da Cakto.
+ *
+ * Desempenho: a fila de eventos (fbq) existe desde o início, mas o arquivo
+ * fbevents.js só é baixado depois do carregamento da página ou na primeira
+ * interação. Nenhum evento se perde: eles esperam na fila.
+ *
+ * Modo teste: em localhost os eventos NÃO vão para a Meta; aparecem no console
+ * e em window.__pixelLog. Para enviar de verdade em localhost, abra com ?pixel=on.
+ */
+import { offer } from '../config/offer';
+
+interface Props {
+  viewContent?: boolean;
+}
+
+const { viewContent = false } = Astro.props;
+const pixelId = offer.metaPixelId;
+const content = {
+  content_name: offer.productName,
+  content_type: 'product',
+  content_ids: ['mes-resolvido'],
+  value: offer.price,
+  currency: offer.currency,
+};
+---
+
+<script is:inline define:vars={{ pixelId, content, viewContent }}>
+  (function (/** @type {any} */ w, d) {
+    if (w.fbq) return;
+    var host = location.hostname;
+    var isLocal =
+      host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '0.0.0.0' || /\.localhost$/.test(host);
+    var dry = isLocal && !/[?&]pixel=on(&|$)/.test(location.search);
+    var log = (w.__pixelLog = []);
+    w.__pixelContent = content;
+    var n = (w.fbq = function () {
+      var args = Array.prototype.slice.call(arguments);
+      log.push(args);
+      if (dry) {
+        if (w.console) console.info('[Meta Pixel · modo teste, nada enviado]', args);
+        return;
+      }
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    });
+    if (!w._fbq) w._fbq = n;
+    n.push = n;
+    n.loaded = true;
+    n.version = '2.0';
+    n.queue = [];
+    n.dryRun = dry;
+
+    var requested = false;
+    function load() {
+      if (requested || dry) return;
+      requested = true;
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      d.head.appendChild(s);
+    }
+    if (d.readyState === 'complete') setTimeout(load, 0);
+    else w.addEventListener('load', function () { setTimeout(load, 0); }, { once: true });
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (type) {
+      w.addEventListener(type, load, { once: true, passive: true });
+    });
+    setTimeout(load, 4000);
+
+    w.fbq('init', pixelId);
+    w.fbq('track', 'PageView');
+    if (viewContent) w.fbq('track', 'ViewContent', content);
+  })(window, document);
+</script>

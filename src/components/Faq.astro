@@ -1,0 +1,350 @@
+---
+import { Picture } from 'astro:assets';
+import trustImg from '../assets/images/11-garantia-e-confianca.webp';
+import { offer } from '../config/offer';
+import { isHidden } from '../lib/pending';
+import { nbsp } from '../lib/format';
+import Pending from './Pending.astro';
+
+const kt = offer.kitchenTest;
+---
+
+<section class="section faq" id="perguntas" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <div class="faq-side" data-reveal>
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2 id="faq-title" class="h2">Antes de você <em>perguntar.</em></h2>
+      <p class="lead">
+        Não achou a sua dúvida? Escreva para
+        <a href={`mailto:${offer.supportEmail}`} class="faq-mail">{offer.supportEmail}</a>.
+      </p>
+      <Picture
+        src={trustImg}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[400, 600, 800]}
+        sizes="380px"
+        quality={74}
+        loading="lazy"
+        alt="Garantia e condições claras: confira prazo da garantia, entrega e reembolso antes de finalizar a compra."
+        class="faq-trust"
+      />
+    </div>
+
+    <div class="faq-list" data-reveal>
+      <details class="qa">
+        <summary>
+          <span>É dieta ou plano de emagrecimento?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            Não. O {offer.productName} é organização de refeições do dia a dia: cardápio, lista de compras, quantidades e
+            preparo. Não conta calorias, não é plano individual e não substitui a orientação de nutricionista ou médico.
+          </p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>Moro só. Serve para mim?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            Serve. Use as quantidades da casa de 2 e congele a segunda porção das refeições que aceitam freezer. O mapa de
+            conservação mostra quais aceitam. Você come uma porção no dia e guarda a outra para outra refeição.
+          </p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>Somos 3 pessoas. Como faço?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            Use as quantidades da casa de 4. A porção que sobra vira a marmita do dia seguinte ou reforço para quem come
+            mais.
+          </p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>Preciso de freezer grande?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            Precisa de espaço, sim, e é melhor saber antes. As bases da semana ficam em potes fechados: uma parte na
+            geladeira e outra no freezer, conforme o mapa de conservação. Na casa de 4 o volume é maior, então vale liberar
+            espaço antes do dia do preparo. Potes retangulares e empilháveis ocupam menos lugar que os redondos.
+          </p>
+          {
+            !isHidden(kt.containers) && (
+              <p>
+                No nosso teste, a semana usou <Pending value={kt.containers} label="potes usados no teste" />.
+              </p>
+            )
+          }
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>Quanto tempo leva o dia do preparo?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          {
+            !isHidden(kt.prepTime) ? (
+              <p>
+                No nosso teste da Semana 1, o preparo principal levou{' '}
+                <Pending value={kt.prepTime} label="tempo medido na cozinha" />. O seu tempo pode variar com a prática, o
+                fogão e as panelas que você tem.
+              </p>
+            ) : (
+              <p>Depende da sua prática, do fogão e das panelas que você tem. O roteiro mostra a ordem de cada passo.</p>
+            )
+          }
+          <p>Na semana em que não der para fazer o preparo principal, use o Plano B de 30 minutos.</p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>Como eu recebo?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            O acesso é completo e imediato: assim que o pagamento é confirmado, as 4 semanas ficam disponíveis na área de
+            membros da Cakto, junto com as listas, as etiquetas e a planilha. Se você adicionar o {offer.bumpName} no
+            checkout, ele aparece lá também.
+          </p>
+          <p>
+            O acesso chega no e-mail usado na compra. No Pix, a confirmação costuma ser rápida; no cartão, depende da
+            aprovação do banco. Não encontrou o e-mail? Olhe a caixa de spam ou escreva para
+            <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>.
+          </p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>É assinatura? Tem mensalidade?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            Não. É um pagamento único de <span class="nowrap">{nbsp(offer.priceLabel)}</span>, no Pix ou no cartão à
+            vista. Não existe cobrança recorrente.
+          </p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>Posso imprimir?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            Pode. As listas de compras e as etiquetas vêm em formato para imprimir. O resto você consulta no celular, no
+            tablet ou no computador.
+          </p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>E se eu não gostar?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            Você tem {offer.guaranteeDays} dias de garantia, contados da data da compra. Se achar que o
+            {offer.productName} não serve para a sua casa, peça o reembolso dentro desse prazo, pela Cakto ou pelo e-mail
+            <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>, e o valor pago é devolvido. As regras
+            completas estão na <a href="/reembolso">política de reembolso</a>.
+          </p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>Por que pagar, se existe cardápio grátis e inteligência artificial?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            Cardápio solto você encontra de graça, e uma IA monta um em segundos. O trabalho está no resto: transformar o
+            cardápio em lista com a quantidade da sua casa, decidir o que preparar antes e em que ordem, saber o que vai
+            para a geladeira e o que vai para o freezer, aproveitar a mesma base em mais de uma refeição.
+          </p>
+          <p>
+            Aqui lista, quantidade, preparo, conservação e reaproveitamento foram organizados como um sistema só. Você não
+            precisa conferir nem montar nada.
+          </p>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>
+          <span>Tenho alergia ou restrição alimentar. Posso usar?</span>
+          <span class="qa-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="qa-a">
+          <p>
+            O {offer.productName} não é adaptado para alergias, intolerâncias ou restrições específicas. Confira os
+            ingredientes de cada receita e siga a orientação do profissional de saúde que acompanha você. As trocas de
+            ingredientes ajudam em substituições do dia a dia, mas não são orientação de saúde.
+          </p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--cream-100);
+  }
+  .faq-grid {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 980px) {
+    .faq-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .faq-side {
+      position: sticky;
+      top: 104px;
+    }
+  }
+  /* Arte de garantia: só no desktop, na coluna fixa ao lado das perguntas. */
+  .faq-side :global(.faq-trust) {
+    display: none;
+  }
+  @media (min-width: 980px) {
+    .faq-side :global(.faq-trust) {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+  }
+  .faq-mail {
+    font-weight: 700;
+    color: var(--terra-700);
+    word-break: break-word;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--line);
+  }
+  .qa {
+    border-bottom: 1px solid var(--line);
+    interpolate-size: allow-keywords;
+  }
+  .qa summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 64px;
+    padding: 18px 2px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--green-800);
+    list-style: none;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: color 0.2s ease;
+  }
+  .qa summary::-webkit-details-marker {
+    display: none;
+  }
+  .qa summary:hover {
+    color: var(--terra-700);
+  }
+  .qa-icon {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: var(--cream-50);
+    transition:
+      transform 0.35s var(--ease-out),
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .qa-icon::before,
+  .qa-icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 2px;
+    background: var(--terra-600);
+    transition: transform 0.35s var(--ease-out);
+  }
+  .qa-icon::after {
+    transform: rotate(90deg);
+  }
+  .qa[open] .qa-icon {
+    transform: rotate(180deg);
+    background: var(--green-800);
+    border-color: var(--green-800);
+  }
+  .qa[open] .qa-icon::before,
+  .qa[open] .qa-icon::after {
+    background: var(--cream-100);
+  }
+  .qa[open] .qa-icon::after {
+    transform: rotate(0deg);
+  }
+
+  /* Abertura suave onde o navegador suporta (Chrome/Edge recentes); nos outros, abre na hora. */
+  .qa::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.4s var(--ease-out),
+      content-visibility 0.4s allow-discrete;
+  }
+  .qa[open]::details-content {
+    block-size: auto;
+  }
+
+  .qa-a {
+    display: grid;
+    gap: 12px;
+    padding: 0 48px 22px 2px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .qa-a a {
+    color: var(--terra-700);
+    font-weight: 700;
+  }
+  @media (max-width: 560px) {
+    .qa-a {
+      padding-right: 2px;
+    }
+  }
+</style>

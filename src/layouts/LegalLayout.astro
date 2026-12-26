@@ -1,0 +1,418 @@
+---
+/**
+ * Layout das páginas legais (/termos, /privacidade, /reembolso).
+ * Cabeçalho enxuto, leitura confortável, índice lateral no desktop e
+ * navegação entre os documentos. Os dados do vendedor vêm de offer.ts.
+ */
+import BaseLayout from './BaseLayout.astro';
+import BrandMark from '../components/BrandMark.astro';
+import Icon from '../components/Icon.astro';
+import Pending from '../components/Pending.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { offer } from '../config/offer';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Itens do índice: id da seção e rótulo. */
+  toc?: { id: string; label: string }[];
+}
+
+const { title, description, toc = [] } = Astro.props;
+const docs = [
+  { href: '/termos', label: 'Termos de uso' },
+  { href: '/privacidade', label: 'Política de privacidade' },
+  { href: '/reembolso', label: 'Política de reembolso' },
+];
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
+const others = docs.filter((d) => d.href !== current);
+---
+
+<BaseLayout title={`${title} — ${offer.productName}`} description={description}>
+  <header class="lg-header">
+    <div class="container lg-header-inner">
+      <a class="lg-brand" href="/" aria-label={`${offer.productName}, página inicial`}>
+        <BrandMark size={34} loading="eager" />
+        <span>{offer.productName}</span>
+      </a>
+      <a class="lg-back" href="/">
+        <Icon name="arrow" size={18} class="lg-back-icon" />
+        <span>Voltar para a página</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="lg-main">
+    <div class="container lg-grid">
+      <div class="lg-head">
+        <p class="eyebrow">Documentos · {offer.productName}</p>
+        <h1 class="lg-title">{title}</h1>
+        <p class="lg-updated">
+          Última atualização: <Pending value={offer.legalUpdatedAt} label="data da última revisão" />
+        </p>
+      </div>
+
+      {
+        toc.length > 0 && (
+          <nav class="lg-toc" aria-label="Nesta página">
+            <p class="lg-toc-head">Nesta página</p>
+            <ol role="list">
+              {toc.map((item, i) => (
+                <li>
+                  <a href={`#${item.id}`}>
+                    <span class="lg-toc-n">{String(i + 1).padStart(2, '0')}</span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <article class="lg-doc">
+        {
+          Astro.slots.has('summary') && (
+            <aside class="lg-summary" aria-label="Resumo">
+              <p class="lg-summary-head">Em poucas palavras</p>
+              <slot name="summary" />
+            </aside>
+          )
+        }
+        <slot />
+
+        <nav class="lg-more" aria-label="Outros documentos">
+          <p class="lg-more-head">Outros documentos</p>
+          <ul role="list">
+            {
+              others.map((d) => (
+                <li>
+                  <a href={d.href}>
+                    <span>{d.label}</span>
+                    <Icon name="arrow" size={18} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="lg-contact">
+            Dúvidas? Escreva para <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>.
+          </p>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .lg-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--cream-50);
+  }
+  .lg-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+  }
+  .lg-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    color: var(--green-800);
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+    border-radius: 10px;
+  }
+  .lg-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding-inline: 4px;
+    color: var(--green-800);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 10px;
+  }
+  .lg-back:hover span {
+    text-decoration: underline;
+  }
+  .lg-back :global(.lg-back-icon) {
+    transform: scaleX(-1);
+    color: var(--terra-600);
+  }
+  @media (max-width: 420px) {
+    .lg-brand span {
+      display: none;
+    }
+  }
+
+  .lg-main {
+    padding-block: clamp(40px, 7vw, 80px) clamp(64px, 9vw, 112px);
+  }
+  .lg-grid {
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 1080px) {
+    .lg-grid {
+      grid-template-columns: minmax(0, 250px) minmax(0, 720px);
+      justify-content: center;
+      column-gap: 64px;
+      align-items: start;
+    }
+    .lg-head {
+      grid-column: 2;
+    }
+    .lg-toc {
+      grid-column: 1;
+      grid-row: 2;
+      position: sticky;
+      top: 28px;
+    }
+    .lg-doc {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+  .lg-head,
+  .lg-doc {
+    max-width: 720px;
+  }
+  .lg-title {
+    margin-top: 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.3rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--green-800);
+  }
+  .lg-updated {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+
+  /* Índice */
+  .lg-toc {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--cream-50);
+  }
+  .lg-toc-head,
+  .lg-summary-head,
+  .lg-more-head {
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra-700);
+  }
+  .lg-toc ol {
+    display: grid;
+  }
+  .lg-toc a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-height: 48px;
+    padding-block: 10px;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  .lg-toc li + li a {
+    border-top: 1px dashed var(--line-soft);
+  }
+  .lg-toc a:hover span:last-child {
+    text-decoration: underline;
+  }
+  .lg-toc-n {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--terra-700);
+  }
+
+  /* Resumo */
+  .lg-summary {
+    margin-bottom: 8px;
+    padding: 22px 24px;
+    border-radius: var(--radius);
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+  }
+  .lg-summary :global(ul) {
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+  }
+  .lg-summary :global(li) {
+    position: relative;
+    padding-left: 28px;
+    line-height: 1.5;
+  }
+  .lg-summary :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.42em;
+    width: 16px;
+    height: 9px;
+    border-left: 2.5px solid var(--green-700);
+    border-bottom: 2.5px solid var(--green-700);
+    transform: rotate(-45deg);
+  }
+
+  /* Texto do documento */
+  .lg-doc :global(section) {
+    padding-top: 8px;
+  }
+  .lg-doc :global(h2) {
+    margin-top: 40px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 1.25rem + 0.9vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--green-800);
+    scroll-margin-top: 24px;
+    text-wrap: balance;
+  }
+  .lg-doc :global(h3) {
+    margin-top: 26px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--green-800);
+  }
+  .lg-doc :global(p) {
+    margin-top: 14px;
+    text-wrap: pretty;
+  }
+  .lg-doc :global(.lg-doc-list) {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    padding-left: 1.3em;
+  }
+  .lg-doc :global(.lg-doc-list li)::marker {
+    color: var(--terra-600);
+    font-weight: 800;
+  }
+  .lg-doc :global(a:not(.btn)) {
+    color: var(--green-700);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .lg-doc :global(strong) {
+    color: var(--green-900);
+  }
+  .lg-doc :global(.lg-note) {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--terra-500);
+    border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    background: var(--cream-50);
+    font-size: 0.97rem;
+  }
+  .lg-doc :global(.lg-table) {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .lg-doc :global(.lg-table th),
+  .lg-doc :global(.lg-table td) {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .lg-doc :global(.lg-table th) {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  @media (max-width: 599px) {
+    .lg-doc :global(.lg-table thead) {
+      display: none;
+    }
+    .lg-doc :global(.lg-table tr) {
+      display: grid;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .lg-doc :global(.lg-table td) {
+      padding: 2px 0;
+      border: 0;
+    }
+    .lg-doc :global(.lg-table td:first-child) {
+      font-weight: 700;
+    }
+  }
+
+  /* Outros documentos */
+  .lg-more {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .lg-more ul {
+    display: grid;
+    gap: 10px;
+  }
+  @media (min-width: 560px) {
+    .lg-more ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .lg-more ul a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--cream-50);
+    color: var(--green-800);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      transform 0.25s var(--ease-out);
+  }
+  .lg-more ul a:hover {
+    border-color: var(--terra-500);
+    transform: translateY(-2px);
+  }
+  .lg-more ul a :global(svg) {
+    flex: none;
+    color: var(--terra-600);
+  }
+  .lg-contact {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+</style>

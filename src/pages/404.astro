@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandMark from '../components/BrandMark.astro';
+import Icon from '../components/Icon.astro';
+import { offer } from '../config/offer';
+---
+
+<BaseLayout title={`Página não encontrada — ${offer.productName}`} description="Esta página não existe." noindex>
+  <main id="conteudo" class="nf">
+    <div class="container nf-inner">
+      <a class="nf-brand" href="/" aria-label={`${offer.productName}, página inicial`}>
+        <BrandMark size={40} loading="eager" />
+        <span>{offer.productName}</span>
+      </a>
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 class="nf-title">Esta página não está no cardápio.</h1>
+      <p class="nf-text">O endereço pode ter mudado ou ter sido digitado com algum erro.</p>
+      <a class="btn btn-primary nf-btn" href="/">
+        Ir para a página do {offer.productName}
+        <Icon name="arrow" size={20} class="btn-arrow" />
+      </a>
+      <nav class="nf-links" aria-label="Documentos">
+        <a href="/termos">Termos de uso</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/reembolso">Reembolso</a>
+      </nav>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-block: 48px;
+    background:
+      radial-gradient(50% 40% at 80% 10%, rgb(201 111 59 / 0.14), transparent 70%),
+      radial-gradient(circle at 1.5px 1.5px, rgb(23 63 44 / 0.12) 1.3px, transparent 1.7px) 0 0 / 26px 26px;
+  }
+  .nf-inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .nf-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    color: var(--green-800);
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 620;
+    border-radius: 10px;
+  }
+  .nf-code {
+    margin-top: 28px;
+    font-family: var(--font-serif);
+    font-size: clamp(5rem, 3rem + 10vw, 9rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--terra-500);
+  }
+  .nf-title {
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--green-800);
+    text-wrap: balance;
+  }
+  .nf-text {
+    margin-top: 12px;
+    max-width: 38ch;
+    color: var(--ink-2);
+  }
+  .nf-btn {
+    margin-top: 28px;
+  }
+  .nf-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 20px;
+    margin-top: 22px;
+  }
+  .nf-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--green-700);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+</style>

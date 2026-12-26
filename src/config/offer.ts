@@ -1,0 +1,101 @@
+/**
+ * ============================================================================
+ *  CONFIGURAÇÃO CENTRAL DA OFERTA — Mês Resolvido
+ * ============================================================================
+ *
+ *  Tudo o que muda na página sai daqui: preço, checkout, pixel, suporte,
+ *  garantia, identidade do vendedor e os números do teste na cozinha.
+ *
+ *  REGRA DOS CAMPOS PENDENTES
+ *  - Texto com "PREENCHER": aparece na página como um selo tracejado
+ *    "PREENCHER", de propósito, para ninguém publicar sem ver.
+ *  - null: o item some da página (use quando o dado não se aplica).
+ *  - Antes de publicar, rode `npm run check:publish`. Ele lista o que falta.
+ *
+ *  NUNCA invente dado legal, número de alunos, depoimento, avaliação, tempo
+ *  medido, custo ou resultado. Se não tem o dado real, deixe "PREENCHER".
+ * ============================================================================
+ */
+
+export const offer = {
+  productName: 'Mês Resolvido',
+  subtitle: '48 almoços e jantares com lista e preparo',
+
+  /** Preço numérico (usado no pixel da Meta) e o rótulo exibido na página. Mude os dois juntos. */
+  price: 29.9,
+  priceLabel: 'R$ 29,90',
+  currency: 'BRL',
+  /** Como aparece a forma de pagamento. */
+  paymentLabel: 'Pix ou cartão à vista',
+
+  /** Adicional oferecido no checkout da Cakto (order bump). */
+  bumpName: 'Cafés e Lanches Sem Caos',
+  bumpPriceLabel: 'R$ 12,90',
+
+  /** Link do checkout. Os parâmetros da visita (UTMs, fbclid...) são somados automaticamente. */
+  checkoutUrl: 'https://pay.cakto.com.br/ccny3fa_1549319',
+
+  supportEmail: 'rodrigotechpro@gmail.com',
+  guaranteeDays: 21,
+  /** A garantia conta da data da compra. Confira se a Cakto está com o mesmo prazo (produto e adicional). */
+  guaranteeStartsFrom: 'a partir da data da compra',
+  metaPixelId: '1175075588266403',
+
+  // --- Identidade do vendedor (rodapé e páginas legais) -----------------------
+  // Preencha com os dados reais de quem vende (pessoa física ou empresa).
+  sellerLegalName: 'PREENCHER ANTES DE PUBLICAR',
+  /** CPF ou CNPJ. */
+  sellerDocument: 'PREENCHER ANTES DE PUBLICAR',
+  sellerAddress: 'PREENCHER ANTES DE PUBLICAR',
+
+  /** Por quanto tempo a compradora tem acesso à área de membros. Ex.: "12 meses" ou "acesso vitalício". */
+  accessPeriod: 'PREENCHER',
+
+  /** Data da última revisão dos termos e políticas. Ex.: "26 de dezembro de 2026". */
+  legalUpdatedAt: 'PREENCHER',
+
+  // --- Entrega -----------------------------------------------------------------
+  /**
+   * Entrega completa e imediata: as 4 semanas, listas, etiquetas, planilha e, se comprado,
+   * o adicional ficam disponíveis na área de membros da Cakto logo após a confirmação do pagamento.
+   * O formato de entrega programada (liberação semana a semana, datas futuras) foi descartado
+   * em 25/12/2026 (APROVAR A1): não volte a mencioná-lo na página nem nas políticas.
+   */
+  delivery: 'complete_immediate' as const,
+
+  // --- Números do teste na cozinha --------------------------------------------
+  /**
+   * Preencha DEPOIS de testar a Semana 1 numa cozinha de verdade.
+   * Tempo e porções ainda não foram medidos: até lá, a página não promete tempo
+   * de preparo (nem "em até 2h") como garantido.
+   * Texto livre. Use null para esconder um item.
+   */
+  kitchenTest: {
+    /** Ex.: "2h50 na casa de 2 e 3h30 na casa de 4" */
+    prepTime: 'PREENCHER' as string | null,
+    /** Ex.: "R$ 214 na casa de 2 e R$ 362 na casa de 4" */
+    groceryCost: 'PREENCHER' as string | null,
+    /** Ex.: "14 potes na casa de 2 e 22 na casa de 4" */
+    containers: 'PREENCHER' as string | null,
+    /** Porções que o preparo rendeu no teste. Ex.: "X porções na casa de 2 e Y na casa de 4" */
+    portions: 'PREENCHER' as string | null,
+    /** Onde e quando foi o teste. Ex.: "mercado de bairro em Campinas (SP), dezembro de 2026" */
+    context: 'PREENCHER' as string | null,
+  },
+
+  // --- SEO ---------------------------------------------------------------------
+  seo: {
+    title: 'Mês Resolvido — 48 almoços e jantares com lista e preparo',
+    description:
+      'Cardápio de 4 semanas para casas de 2 a 4 pessoas: lista de compras por setor, quantidades para 2 ou 4 e um preparo principal por semana. R$ 29,90, pagamento único.',
+    /**
+     * Imagem de compartilhamento (WhatsApp, Facebook, X):
+     * - 'quadrada': 1200×1200, tirada do mockup 03 (é o que o briefing pede);
+     * - 'larga': 1200×630, a peça 12-open-graph do pacote. No WhatsApp e no Facebook a
+     *   larga aparece como prévia grande; a quadrada, como miniatura ao lado do texto.
+     */
+    shareImage: 'quadrada' as 'quadrada' | 'larga',
+  },
+};
+
+export type Offer = typeof offer;

@@ -1,0 +1,89 @@
+---
+/** Faixa de números do produto. Só fatos da oferta: nada de métrica inventada. */
+const facts = [
+  { n: '48', t: 'almoços e jantares planejados' },
+  { n: '4', t: 'listas de compras, uma por semana' },
+  { n: '4', t: 'preparos principais, um por semana' },
+  { n: '2', t: 'tamanhos de casa: 2 ou 4 pessoas' },
+];
+---
+
+<section class="facts" aria-label="O Mês Resolvido em números">
+  <div class="container">
+    <ul class="facts-list" role="list">
+      {
+        facts.map((f, i) => (
+          <li class="fact" data-reveal style={`--d:${i}`}>
+            <span class="fact-n">{f.n}</span>
+            <span class="fact-t">{f.t}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .facts {
+    position: relative;
+    background: var(--cream-50);
+    border-block: 1px solid var(--line);
+  }
+  .facts-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fact {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 6px;
+  }
+  .fact:nth-child(odd) {
+    padding-right: 14px;
+  }
+  .fact:nth-child(even) {
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+  }
+  .fact:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .fact-n {
+    flex: none;
+    font-family: var(--font-serif);
+    font-size: clamp(2.3rem, 1.8rem + 2vw, 3.1rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--terra-600);
+    font-variant-numeric: lining-nums;
+  }
+  .fact-t {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  @media (min-width: 900px) {
+    .facts-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .fact {
+      padding: 30px 24px;
+      border-bottom: 0 !important;
+    }
+    .fact:nth-child(odd) {
+      padding-right: 24px;
+    }
+    .fact:nth-child(n + 2) {
+      border-left: 1px solid var(--line);
+    }
+    .fact:first-child {
+      padding-left: 0;
+    }
+    .fact-t {
+      font-size: 1rem;
+    }
+  }
+</style>

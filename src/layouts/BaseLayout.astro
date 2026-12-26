@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import shareSquare from '../assets/images/03-mockup-principal-quadrada.webp';
+import shareWide from '../assets/images/12-open-graph.webp';
+import { offer } from '../config/offer';
+import MetaPixel from '../components/MetaPixel.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Dispara ViewContent no pixel (só na página de vendas). */
+  viewContent?: boolean;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title = offer.seo.title,
+  description = offer.seo.description,
+  viewContent = false,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+// Canonical sem ".html" e sem barra final (as URLs limpas da Vercel).
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/+$/, '$1') || '/';
+const canonical = new URL(cleanPath, Astro.site).href;
+
+// Imagem de compartilhamento em JPEG (aceito por todas as redes). Formato em offer.seo.shareImage.
+const wide = offer.seo.shareImage === 'larga';
+const share = wide ? { src: shareWide, width: 1200, height: 630 } : { src: shareSquare, width: 1200, height: 1200 };
+const og = await getImage({ ...share, format: 'jpeg', quality: 82 });
+const ogImage = new URL(og.src, Astro.site).href;
+const ogAlt = `${offer.productName}: ${offer.subtitle}`;
+const ld = jsonLd && { ...jsonLd, image: ogImage };
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#173F2C" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={offer.productName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(share.width)} />
+    <meta property="og:image:height" content={String(share.height)} />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content={wide ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+
+    <script is:inline>
+      // Marca que há JavaScript (para as animações). Se o script principal não
+      // rodar em 3 s, mostra tudo sem animação: o conteúdo nunca fica escondido.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        if (!window.__uiReady) document.documentElement.classList.add('reveal-off');
+      }, 3000);
+    </script>
+    <MetaPixel viewContent={viewContent} />
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        alt=""
+        src={`https://www.facebook.com/tr?id=${offer.metaPixelId}&ev=PageView&noscript=1`}
+      />
+    </noscript>
+    <slot />
+  </body>
+</html>

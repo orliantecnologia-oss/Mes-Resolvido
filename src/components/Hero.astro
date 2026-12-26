@@ -1,0 +1,300 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/images/01-hero-desktop-foto.webp';
+import cover from '../assets/images/03-mockup-principal-capa.webp';
+import { offer } from '../config/offer';
+import { keepShort, splitPrice } from '../lib/format';
+import CtaButton from './CtaButton.astro';
+import Icon from './Icon.astro';
+
+const price = splitPrice(offer.priceLabel);
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Para casas de 2 a 4 pessoas</p>
+      <h1 id="hero-title" class="hero-title">
+        48 almoços e jantares do mês
+        <span class="hl"
+          >já decididos<svg class="hl-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"
+            ><path d="M4 16 C 70 6, 150 4, 296 11" pathLength="1"></path></svg
+          ></span
+        >
+      </h1>
+      <p class="hero-sub">
+        Uma lista de compras e um preparo principal por semana, com quantidades para 2 ou 4 pessoas.
+      </p>
+
+      <ul class="hero-points" role="list">
+        <li><Icon name="calendar" size={20} /> 4 semanas planejadas</li>
+        <li><Icon name="list" size={20} /> Lista por setor do mercado</li>
+        <li><Icon name="bolt" size={20} /> Plano B de 30 minutos</li>
+      </ul>
+
+      <div class="hero-buy">
+        <div class="price-row">
+          <p class="price">
+            <span class="price-cur">{price.currency}</span>
+            <span class="price-val">{price.value}</span>
+          </p>
+          <p class="price-meta">
+            <strong>Pagamento único</strong>
+            <span>{keepShort(offer.paymentLabel)}</span>
+          </p>
+        </div>
+        <CtaButton id="hero-cta" location="hero" block />
+        <p class="microcopy">
+          <Icon name="shield" size={17} />
+          <span>Acesso completo e imediato pela Cakto após a confirmação&nbsp;·{" "}<span class="nowrap">Garantia de {offer.guaranteeDays} dias da compra</span></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-figure">
+        <div class="hero-photo">
+          <Picture
+            src={photo}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[400, 600, 800, 1060, 1340]}
+            sizes="(min-width: 1240px) 520px, (min-width: 1024px) 42vw, (min-width: 700px) 600px, 90vw"
+            quality={70}
+            loading="eager"
+            fetchpriority="high"
+            alt="Cozinha organizada: potes etiquetados com as bases da semana na geladeira, lista de compras na bancada e um prato de frango com arroz, feijão e salada."
+            class="hero-img"
+          />
+          <span class="photo-tag">Imagem ilustrativa</span>
+        </div>
+        <Picture
+          src={cover}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[180, 280, 380]}
+          sizes="(min-width: 1024px) 170px, 30vw"
+          quality={74}
+          loading="eager"
+          alt={`Capa do ${offer.productName}: ${offer.subtitle}`}
+          class="hero-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(20px, 4vw, 56px) clamp(56px, 8vw, 108px);
+    overflow: clip;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(55% 45% at 88% 18%, rgb(201 111 59 / 0.16), transparent 70%),
+      radial-gradient(45% 50% at 4% 96%, rgb(23 63 44 / 0.1), transparent 70%),
+      radial-gradient(circle at 1.5px 1.5px, rgb(23 63 44 / 0.13) 1.3px, transparent 1.7px) 0 0 / 26px 26px;
+    /* Entra e sai suave: sem borda dura logo abaixo do cabeçalho. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 55%, transparent 100%);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: clamp(36px, 6vw, 64px);
+  }
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      align-items: center;
+    }
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.55rem, 1.6rem + 4.4vw, 4.65rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.032em;
+    color: var(--green-800);
+    text-wrap: balance;
+  }
+  .hl {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    font-style: italic;
+    font-weight: 480;
+    color: var(--terra-600);
+    padding-right: 0.04em;
+  }
+  .hl-line {
+    position: absolute;
+    left: -1%;
+    bottom: -0.16em;
+    width: 102%;
+    height: 0.3em;
+    overflow: visible;
+  }
+  .hl-line path {
+    fill: none;
+    stroke: var(--terra-300);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.15s 0.45s var(--ease-out) forwards;
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .hero-sub {
+    margin-top: 22px;
+    max-width: 34ch;
+    font-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .hero-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgb(255 253 248 / 0.75);
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: var(--green-800);
+    line-height: 1.25;
+  }
+  .hero-points :global(svg) {
+    color: var(--terra-600);
+    flex: none;
+  }
+
+  .hero-buy {
+    margin-top: 30px;
+    max-width: 520px;
+  }
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .price {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 4px;
+    font-family: var(--font-serif);
+    color: var(--green-800);
+    line-height: 1;
+  }
+  .price-cur {
+    margin-top: 0.42em;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .price-val {
+    font-size: clamp(2.9rem, 2.4rem + 2vw, 3.5rem);
+    font-weight: 620;
+    letter-spacing: -0.035em;
+  }
+  .price-meta {
+    display: grid;
+    gap: 2px;
+    padding-left: 16px;
+    border-left: 2px solid var(--line);
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+  .price-meta strong {
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  .microcopy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-weight: 550;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .microcopy :global(svg) {
+    flex: none;
+    color: var(--green-700);
+  }
+
+  /* Visual: foto do resultado + capa do produto flutuando no canto */
+  .hero-visual {
+    position: relative;
+  }
+  .hero-figure {
+    position: relative;
+    max-width: 600px;
+    margin-inline: auto;
+    /* espaço para a capa sair um pouco da foto, à esquerda e embaixo */
+    padding: 0 0 7% 6%;
+  }
+  .hero-figure::before {
+    content: '';
+    position: absolute;
+    inset: 8% -4% 2% 2%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(23 63 44 / 0.2), transparent);
+  }
+  .hero-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    outline: 1px solid rgb(23 63 44 / 0.08);
+    outline-offset: -1px;
+  }
+  .hero-photo :global(.hero-img) {
+    width: 100%;
+    height: auto;
+  }
+  .hero-figure :global(.hero-cover) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30%;
+    height: auto;
+    border-radius: 3px 7px 7px 3px;
+    box-shadow:
+      0 2px 6px rgb(15 42 29 / 0.25),
+      0 26px 46px -14px rgb(15 42 29 / 0.6);
+    transform: rotate(-4deg);
+    animation: cover-float 7s ease-in-out infinite;
+  }
+  @keyframes cover-float {
+    50% {
+      transform: rotate(-4deg) translate3d(0, -8px, 0);
+    }
+  }
+</style>

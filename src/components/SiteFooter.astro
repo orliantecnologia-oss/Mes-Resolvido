@@ -1,0 +1,138 @@
+---
+import { offer } from '../config/offer';
+import BrandMark from './BrandMark.astro';
+import Pending from './Pending.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer on-dark" data-sticky-hide>
+  <div class="container">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="ft-logo" href="/" aria-label={`${offer.productName}, início`}>
+          <BrandMark size={34} />
+          <span>{offer.productName}</span>
+        </a>
+        <p class="ft-tagline">{offer.subtitle}.</p>
+      </div>
+
+      <nav class="ft-nav" aria-label="Documentos legais">
+        <p class="ft-head">Documentos</p>
+        <ul role="list">
+          <li><a href="/termos">Termos de uso</a></li>
+          <li><a href="/privacidade">Política de privacidade</a></li>
+          <li><a href="/reembolso">Política de reembolso</a></li>
+        </ul>
+      </nav>
+
+      <div class="ft-support">
+        <p class="ft-head">Suporte</p>
+        <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>
+        <p class="ft-small">Respondemos por e-mail.</p>
+      </div>
+    </div>
+
+    <div class="ft-legal">
+      <p>
+        Vendido por <Pending value={offer.sellerLegalName} label="nome legal do vendedor" />
+        <span class="ft-sep" aria-hidden="true">·</span>
+        CPF/CNPJ <Pending value={offer.sellerDocument} label="documento" />
+        <span class="ft-sep" aria-hidden="true">·</span>
+        <Pending value={offer.sellerAddress} label="endereço" />
+      </p>
+      <p>
+          Produto digital: acesso completo e imediato na área de membros da Cakto após a confirmação do pagamento.
+          Nenhum item físico é enviado.
+        </p>
+      <p class="ft-disclaimer">
+        Conteúdo culinário de organização de refeições. Não substitui orientação profissional de saúde.
+      </p>
+      <p>© {year} {offer.productName}. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 56px calc(40px + env(safe-area-inset-bottom));
+    background: var(--green-950);
+    color: rgb(255 247 234 / 0.82);
+    font-size: 0.95rem;
+  }
+  .ft-top {
+    display: grid;
+    gap: 32px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgb(255 247 234 / 0.12);
+  }
+  @media (min-width: 820px) {
+    .ft-top {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+  .ft-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    color: var(--cream-100);
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .ft-tagline {
+    margin-top: 8px;
+    max-width: 32ch;
+  }
+  .ft-head {
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra-300);
+  }
+  .ft-nav ul {
+    display: grid;
+    gap: 2px;
+  }
+  .ft-nav a,
+  .ft-support a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--cream-100);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ft-nav a:hover,
+  .ft-support a:hover {
+    text-decoration: underline;
+  }
+  .ft-support a {
+    word-break: break-all;
+  }
+  .ft-small {
+    font-size: 0.85rem;
+    color: rgb(255 247 234 / 0.7);
+  }
+  .ft-legal {
+    display: grid;
+    gap: 10px;
+    padding-top: 28px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: rgb(255 247 234 / 0.72);
+  }
+  .ft-sep {
+    margin-inline: 6px;
+    color: var(--terra-300);
+  }
+  .ft-disclaimer {
+    color: rgb(255 247 234 / 0.85);
+    font-weight: 600;
+  }
+</style>

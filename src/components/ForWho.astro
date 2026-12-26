@@ -1,0 +1,144 @@
+---
+import Icon from './Icon.astro';
+
+const yes = [
+  'Cozinha para 2 a 4 pessoas',
+  'Trabalha durante o dia e chega sem energia para decidir o jantar',
+  'Quer decidir menos e parar de comprar no improviso',
+  'Topa reservar um dia da semana para o preparo principal',
+];
+const no = [
+  'Dieta ou emagrecimento',
+  'Plano alimentar individual',
+  'Refeição pronta entregue em casa',
+  'Orientação para alguma condição de saúde',
+];
+---
+
+<section class="section who" aria-labelledby="who-title">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow">Antes de comprar</p>
+      <h2 id="who-title" class="h2">É para a sua casa?</h2>
+      <p class="lead">Melhor saber agora do que depois. O Mês Resolvido é organização de refeições, e só.</p>
+    </div>
+
+    <div class="who-grid">
+      <div class="who-card who-yes" data-reveal>
+        <h3 class="who-title">
+          <span class="who-badge"><Icon name="check" size={20} strokeWidth={2.6} /></span>
+          Serve para quem
+        </h3>
+        <ul role="list">
+          {
+            yes.map((t) => (
+              <li>
+                <Icon name="check" size={20} strokeWidth={2.4} class="who-ico" />
+                <span>{t}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="who-card who-no" data-reveal style="--d:1">
+        <h3 class="who-title">
+          <span class="who-badge"><Icon name="x" size={20} strokeWidth={2.6} /></span>
+          Não serve para quem busca
+        </h3>
+        <ul role="list">
+          {
+            no.map((t) => (
+              <li>
+                <Icon name="x" size={20} strokeWidth={2.4} class="who-ico" />
+                <span>{t}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .who {
+    background: var(--cream-50);
+    border-block: 1px solid var(--line);
+  }
+  .who-grid {
+    display: grid;
+    gap: 16px;
+    max-width: 1000px;
+    margin: clamp(36px, 5vw, 56px) auto 0;
+  }
+  @media (min-width: 820px) {
+    .who-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+  }
+  .who-card {
+    padding: clamp(22px, 3.5vw, 34px);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+  }
+  .who-yes {
+    background: var(--green-50);
+    border-color: var(--green-200);
+  }
+  .who-no {
+    background: #fbf1ea;
+    border-color: #f0d9c8;
+  }
+  .who-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--green-800);
+  }
+  .who-badge {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--green-800);
+    flex: none;
+  }
+  .who-no .who-badge {
+    background: var(--terra-700);
+  }
+  .who-no .who-title {
+    color: var(--terra-700);
+  }
+  .who-card ul {
+    display: grid;
+    gap: 4px;
+  }
+  .who-card li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 11px 0;
+    border-top: 1px solid rgb(23 63 44 / 0.1);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .who-no li {
+    border-top-color: rgb(158 79 36 / 0.14);
+  }
+  .who-card :global(.who-ico) {
+    margin-top: 2px;
+    color: var(--green-700);
+  }
+  .who-no :global(.who-ico) {
+    color: var(--terra-700);
+  }
+</style>
