@@ -7,7 +7,7 @@
  *  (cardápio, lista, roteiro e etiquetas), mas os pratos, as bases e as
  *  quantidades NÃO são os do material real.
  *
- *  Antes de publicar:
+ *  TODO(Rodrigo) — antes de publicar:
  *  1. Troque pratos, bases, itens e quantidades pelos da Semana 1 real.
  *  2. Mude `isExample` para false. Enquanto for true, a página mostra um
  *     selo "conteúdo de exemplo" em cima da prévia.

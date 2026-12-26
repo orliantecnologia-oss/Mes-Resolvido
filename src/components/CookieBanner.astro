@@ -1,7 +1,7 @@
 ---
 /**
  * Aviso de cookies do Pixel da Meta (offer.cookieConsent).
- * - Aparece enquanto não houver escolha salva (no celular, só depois do botão do hero);
+ * - Aparece enquanto não houver escolha salva (no celular, só depois do hero inteiro);
  *   "Aceitar" e "Recusar" têm o mesmo peso visual.
  * - "Preferências de cookies" no rodapé ([data-cookie-prefs]) abre o aviso de novo.
  * - A compra funciona igual com ou sem aceite: o aviso não bloqueia a página.
@@ -43,9 +43,10 @@ const enabled = offer.cookieConsent !== 'off';
           root.classList.remove('cookie-open');
         }
         var choice = window.__cookieChoice ? window.__cookieChoice() : null;
-        // No celular o aviso cobriria o preço e o botão do hero: ele espera a pessoa rolar
-        // para além do botão. Em 'opt-in' nada é enviado antes do aceite, então esperar não muda nada.
-        var heroCta = document.getElementById('hero-cta');
+        // No celular o aviso cobriria preço e botões do topo: ele espera a pessoa passar do hero
+        // inteiro (texto, vídeo e botão abaixo do vídeo). Em 'opt-in' nada é enviado antes do
+        // aceite, então esperar não muda nada.
+        var heroCta = document.querySelector('.hero') || document.getElementById('hero-cta');
         var narrow = window.matchMedia('(max-width: 1023px)').matches;
         if (!choice) {
           if (heroCta && narrow && 'IntersectionObserver' in window) {

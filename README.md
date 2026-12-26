@@ -4,7 +4,7 @@ Página de vendas do produto digital **Mês Resolvido — 48 almoços e jantares
 
 - Astro + TypeScript, saída 100% estática (sem backend, banco ou CMS).
 - Node 24.x. CSS próprio, fontes locais, imagens locais em AVIF/WebP com `srcset`.
-- Meta Pixel com PageView, ViewContent e InitiateCheckout. O Purchase fica com o checkout da Cakto.
+- Meta Pixel com PageView, ViewContent e o evento personalizado CliqueCheckout. InitiateCheckout e Purchase ficam com o checkout da Cakto.
 - UTMs e `fbclid` preservados até o checkout, sem chave duplicada.
 - Rotas legais: `/termos`, `/privacidade` e `/reembolso`, além de 404, `robots.txt` e `sitemap.xml`.
 
@@ -102,20 +102,21 @@ Para uso local, copie `.env.example` para `.env`.
 - Todos os botões de compra usam o mesmo componente (`CtaButton`) ou o atributo `data-checkout`. São 5: cabeçalho, hero, oferta, CTA final e barra fixa. Todos passam pela mesma função.
 - **Parâmetros:** todos os da URL atual vão para o checkout, não só `utm_*` e `fbclid`. Eles também ficam guardados na sessão, para a origem não se perder.
 - **Chaves repetidas:** se o link do checkout já tiver um parâmetro com o mesmo nome, vale o da visita. A chave nunca aparece duas vezes, e parâmetros vazios são ignorados.
-- **Clique no botão:** dispara `InitiateCheckout` no pixel e segue para o checkout sem atrasar a navegação.
+- **Clique no botão:** dispara o evento personalizado `CliqueCheckout` no pixel e segue para o checkout sem atrasar a navegação.
 - **Trocar o checkout:** mude só `checkoutUrl` em `offer.ts`.
 
 ## Meta Pixel — `src/components/MetaPixel.astro`
 
 - Ao carregar: `PageView`. Em seguida, `ViewContent` com `content_name`, `value: 29.90` e `currency: "BRL"`.
-- No clique de qualquer botão de compra: `InitiateCheckout`.
+- No clique de qualquer botão de compra: evento personalizado `CliqueCheckout` (mesmos dados do ViewContent + `num_items: 1`).
+- **InitiateCheckout oficial: só a Cakto**, ao abrir o checkout. Assim cada clique conta uma vez.
 - **Purchase nunca é disparado na página.** Configure o pixel 1175075588266403 no produto, dentro da Cakto, para ela disparar o Purchase depois do pagamento.
 - **Aviso de cookies** (`cookieConsent` em `offer.ts`):
   - `'opt-in'` (padrão): o script da Meta só carrega depois de "Aceitar". Os eventos esperam na fila; se a pessoa recusar, a fila é descartada. A escolha fica no navegador (`mr:cookies`) e pode ser mudada em "Preferências de cookies", no rodapé. No celular, o aviso só aparece depois que a pessoa rola para além do botão do hero, para não cobrir preço e botão.
   - `'opt-out'`: o pixel carrega e a pessoa pode recusar. `'off'`: sem aviso.
   - Em `'opt-in'` o fallback `<noscript>` não entra, porque sem JavaScript não há como pedir consentimento. Ele volta em `'opt-out'` e `'off'`.
   - Com `'opt-in'`, a Meta recebe menos eventos (só de quem aceita). É o modo mais seguro; a decisão final é da revisão jurídica.
-- **Atenção, InitiateCheckout em dobro:** a Cakto também dispara InitiateCheckout ao abrir o checkout. Com o evento do botão da página, cada clique pode contar 2 vezes no Gerenciador. Decida um dos dois: desligar o InitiateCheckout da Cakto (se a configuração do produto permitir) ou trocar o evento do botão por um evento personalizado.
+- **Por que CliqueCheckout:** a Cakto já dispara InitiateCheckout ao abrir o checkout. Se a página também disparasse, cada clique contaria 2 vezes. Para usar o clique como conversão no Gerenciador, crie uma conversão personalizada a partir do evento `CliqueCheckout`.
 - **Pix pago depois:** só chega à Meta se o token da API de Conversões estiver colado na configuração do pixel na Cakto. Deixe desligado o "Purchase ao gerar Pix".
 - O script da Meta carrega depois da página, para não pesar na primeira dobra.
 - **Em `localhost` o pixel não envia nada:** os eventos ficam em `window.__pixelLog`, para teste. Para enviar de verdade em localhost, abra com `?pixel=on`. Isso suja os dados do pixel; use só se precisar.
@@ -263,9 +264,10 @@ O `.gitignore` já deixa de fora `node_modules/`, `dist/`, `.astro/`, `.vercel/`
 - [ ] **Pixel** (Meta Pixel Helper, no domínio publicado):
   - PageView e ViewContent (29.90, BRL) ao carregar;
   - antes de aceitar o aviso de cookies, nada é enviado;
-  - depois de aceitar: 1 PageView e 1 ViewContent (29.90, BRL) por carregamento e 1 InitiateCheckout por clique;
+  - depois de aceitar: 1 PageView e 1 ViewContent (29.90, BRL) por carregamento e 1 CliqueCheckout por clique;
   - nenhum Purchase na página (use o Test Events do Gerenciador de Eventos);
-  - confira se a Cakto também envia InitiateCheckout (ver "InitiateCheckout em dobro").
+  - 1 InitiateCheckout vindo da Cakto ao abrir o checkout (depois da ativação);
+  - nenhum InitiateCheckout disparado pela página.
 - [ ] **Aviso de cookies:** Aceitar e Recusar funcionam; "Preferências de cookies" no rodapé reabre; o aviso não cobre o botão do hero no celular.
 - [ ] **Total com o complemento:** a página mostra R$ 42,80 (R$ 29,90 + R$ 12,90). No checkout ativo, o complemento vem desmarcado e o total com ele é R$ 42,80.
 - [ ] **Vídeo do topo:**

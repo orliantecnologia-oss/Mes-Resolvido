@@ -44,7 +44,8 @@ export const offer = {
   metaPixelId: '1175075588266403',
 
   // --- Identidade do vendedor (rodapé e páginas legais) -----------------------
-  // Preencha com os dados reais de quem vende (pessoa física ou empresa).
+  // TODO(Rodrigo): dados reais de quem vende (pessoa física ou empresa). Não invente:
+  // enquanto estiverem como PREENCHER, a página mostra um selo "Preencher" e o check:publish bloqueia.
   sellerLegalName: 'PREENCHER ANTES DE PUBLICAR',
   /** CPF ou CNPJ. */
   sellerDocument: 'PREENCHER ANTES DE PUBLICAR',
@@ -87,22 +88,22 @@ export const offer = {
 
   // --- Números do teste na cozinha --------------------------------------------
   /**
-   * Preencha DEPOIS de testar a Semana 1 numa cozinha de verdade.
-   * Tempo e porções ainda não foram medidos: até lá, a página não promete tempo
-   * de preparo (nem "em até 2h") como garantido.
-   * Texto livre. Use null para esconder um item.
+   * TODO(Rodrigo): nada foi medido ainda. Todos os itens estão null e a página não mostra
+   * o bloco "Números do nosso teste" nem as frases do FAQ que dependem dele.
+   * Depois de testar a Semana 1 numa cozinha de verdade, troque null pelo texto medido.
+   * Até lá, a página não promete tempo de preparo (nem "em até 2h").
    */
   kitchenTest: {
     /** Ex.: "2h50 na casa de 2 e 3h30 na casa de 4" */
-    prepTime: 'PREENCHER' as string | null,
+    prepTime: null as string | null,
     /** Ex.: "R$ 214 na casa de 2 e R$ 362 na casa de 4" */
-    groceryCost: 'PREENCHER' as string | null,
+    groceryCost: null as string | null,
     /** Ex.: "14 potes na casa de 2 e 22 na casa de 4" */
-    containers: 'PREENCHER' as string | null,
+    containers: null as string | null,
     /** Porções que o preparo rendeu no teste. Ex.: "X porções na casa de 2 e Y na casa de 4" */
-    portions: 'PREENCHER' as string | null,
+    portions: null as string | null,
     /** Onde e quando foi o teste. Ex.: "mercado de bairro em Campinas (SP), dezembro de 2026" */
-    context: 'PREENCHER' as string | null,
+    context: null as string | null,
   },
 
   // --- SEO ---------------------------------------------------------------------

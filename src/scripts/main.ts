@@ -1,6 +1,6 @@
 /**
  * Script da página de vendas (único JS próprio da página).
- * 1. Checkout: todos os botões [data-checkout] usam a mesma função (UTMs/fbclid + InitiateCheckout).
+ * 1. Checkout: todos os botões [data-checkout] usam a mesma função (UTMs/fbclid + evento CliqueCheckout).
  * 2. Abas da "Semana 1 aberta".
  * 3. Barra de compra fixa.
  * 4. Animações de entrada ao rolar.
@@ -37,9 +37,14 @@ function applyCheckoutParams(): void {
   });
 }
 
-function trackInitiateCheckout(): void {
+/**
+ * Evento personalizado do clique no botão de compra. O InitiateCheckout oficial é
+ * disparado só pela Cakto, ao abrir o checkout: assim cada clique não conta duas vezes.
+ * Purchase nunca sai desta página.
+ */
+function trackCheckoutClick(): void {
   try {
-    window.fbq?.('track', 'InitiateCheckout', { ...(window.__pixelContent || {}), num_items: 1 });
+    window.fbq?.('trackCustom', 'CliqueCheckout', { ...(window.__pixelContent || {}), num_items: 1 });
   } catch {
     /* o pixel nunca pode travar a compra */
   }
@@ -54,14 +59,14 @@ document.addEventListener('click', (event) => {
   // Garante os parâmetros mais recentes e dispara o evento antes de sair.
   // Sem preventDefault: a navegação segue normalmente, sem espera.
   a.href = buildCheckoutUrl(baseHref(a), getAttributionParams());
-  trackInitiateCheckout();
+  trackCheckoutClick();
 });
 
 // Clique com o botão do meio (abre em nova aba) também é início de checkout.
 document.addEventListener('auxclick', (event) => {
   if (event.button !== 1) return;
   const target = event.target as Element | null;
-  if (target?.closest?.(ctaSelector)) trackInitiateCheckout();
+  if (target?.closest?.(ctaSelector)) trackCheckoutClick();
 });
 
 /* ------------------------------------------------------------------ */

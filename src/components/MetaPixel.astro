@@ -3,7 +3,8 @@
  * Meta Pixel.
  *
  * - PageView ao carregar; ViewContent na página de vendas (viewContent=true).
- * - InitiateCheckout é disparado pelos botões de compra (src/scripts/main.ts).
+ * - Botões de compra: evento personalizado CliqueCheckout (src/scripts/main.ts).
+ * - InitiateCheckout e Purchase são disparados só pela Cakto, no checkout.
  * - Purchase NUNCA é disparado aqui: é responsabilidade do checkout da Cakto.
  *
  * Desempenho: a fila de eventos (fbq) existe desde o início, mas o arquivo
