@@ -114,7 +114,7 @@ Para uso local, copie `.env.example` para `.env`.
 - **InitiateCheckout oficial: só a Cakto**, ao abrir o checkout. Assim cada clique conta uma vez.
 - **Purchase nunca é disparado na página.** Configure o pixel 1175075588266403 no produto, dentro da Cakto, para ela disparar o Purchase depois do pagamento.
 - **Aviso de cookies** (`cookieConsent` em `offer.ts`):
-  - `'opt-in'` (padrão): o script da Meta carrega com a página, mas com `fbq('consent','revoke')` antes do `init` (API oficial de consentimento da Meta). Os eventos ficam retidos, sem envio e sem cookie, até "Aceitar", que chama `fbq('consent','grant')` e envia o PageView e o ViewContent retidos. Na visita seguinte, com a escolha salva, os eventos saem direto. A escolha fica no navegador (`mr:cookies`) e pode ser mudada em "Preferências de cookies", no rodapé. No celular, o aviso só aparece depois que a pessoa rola para além do botão do hero, para não cobrir preço e botão.
+  - `'opt-in'` (padrão): sem aceite, nada da Meta é baixado e nenhum evento sai. No "Aceitar" (ou na hora, se o aceite já estiver salvo no navegador), o código base roda, faz um único `init` e dispara `track('PageView')` e `track('ViewContent')`, uma vez por carregamento.
   - `'opt-out'`: o pixel carrega e a pessoa pode recusar. `'off'`: sem aviso.
   - Em `'opt-in'` o fallback `<noscript>` não entra, porque sem JavaScript não há como pedir consentimento. Ele volta em `'opt-out'` e `'off'`.
   - Com `'opt-in'`, a Meta recebe menos eventos (só de quem aceita). É o modo mais seguro; a decisão final é da revisão jurídica.

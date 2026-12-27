@@ -10,8 +10,8 @@ import { buildCheckoutUrl, getAttributionParams } from '../lib/checkout';
 
 declare global {
   interface Window {
-    fbq?: (...args: unknown[]) => void;
-    __pixelClick?: Record<string, unknown>;
+    /** Definido em MetaPixel.astro: dispara CliqueCheckout só se o pixel já iniciou (aceite). */
+    __trackCheckoutClick?: () => void;
     __uiReady?: boolean;
   }
 }
@@ -44,7 +44,7 @@ function applyCheckoutParams(): void {
  */
 function trackCheckoutClick(): void {
   try {
-    window.fbq?.('trackCustom', 'CliqueCheckout', window.__pixelClick || {});
+    window.__trackCheckoutClick?.();
   } catch {
     /* o pixel nunca pode travar a compra */
   }
